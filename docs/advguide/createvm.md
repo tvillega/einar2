@@ -21,25 +21,31 @@ The following programs are required to build the VM:
 git clone https://github.com/tvillega/einar2.git $CLONEDIR
 ```
 
-### Base ovelays
+### Base overlays
 
 For your convenience, `Makefile` automates the first two overlays.
 If one of the steps fails, use `make stage-recovery`, remove the
 half-baked overlay and check the documentation to proceed manually.
 
-(1) Make the *Stage 1* overlay:
+(1) Build the *Stage 1* base image.
 
 ```
 make stage1
 ```
 
-(2) Make the *Stage 2* overlay:
-
-> `<flavor> := lxde|mate|headless`
-> Ommiting the variables defaults to `headless`.
+(2) Build the *Stage 2* headless overlay.
 
 ```
-make stage2 FLAVOR=<flavor>
+make stage2
+```
+
+(3) Build the *Stage 2* DE overlay.
+
+> <flavor> := mate
+>           | lxde
+
+```
+make stage2-flavor FLAVOR=<flavor>
 ```
 
 ### Stage 3
@@ -48,7 +54,7 @@ Creates a *stage 3* overlay that adds and setups `einar2-utils`.
 
 #### Preparation
 
-(1) Create the `qcow2` image:
+(1) Create the overlay:
 
 ```
 qemu-img create -f qcow2 -F qcow2 -b einar2-stage2-<flavor>.img dist/einar2-stage3.img

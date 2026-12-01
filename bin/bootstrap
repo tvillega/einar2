@@ -1,11 +1,25 @@
 #!/bin/sh
 
-set -u
+set -eu
 IFS='
 	'
 
+FLAVOR_ARG="${1:-}"
+case "$FLAVOR_ARG" in
+    FLAVOR=lxde)
+        FLAVOR="lxde"
+        ;;
+    FLAVOR=mate)
+        FLAVOR="mate"
+        ;;
+    *)
+        echo "==> ERROR: First argument must be 'FLAVOR=lxde' or 'FLAVOR=mate' (got '${FLAVOR_ARG}')." >&2
+        exit 1
+        ;;
+esac
+
 LOCAL="/root/Desktop"
-UPSTREAM="10.0.2.2:8000"
+UPSTREAM="http://10.0.2.2:8000"
 
 UTILS_TARBALL="einar2-utils.tar.gz"
 IMAGE_TARBALL="einar2-image.tar.gz"
@@ -15,10 +29,10 @@ UPSTREAM_IMAGE_URL="${UPSTREAM}/${IMAGE_TARBALL}"
 
 bootstrap_utils() {
     echo "==> Installing einar2-utils..."
+    mkdir -p "${LOCAL}"
     echo "  -> Fetching tarball from upstream..."
-    curl ${UPSTREAM_UTILS_URL} --output "${LOCAL}/${UTILS_TARBALL}"
-    if [ "$?" -ne 0 ]; then
-        echo "==> ERROR: Failed to fetch. Did you setup the server?"
+    if ! curl -fsSL "${UPSTREAM_UTILS_URL}" --output "${LOCAL}/${UTILS_TARBALL}"; then
+        echo "==> ERROR: Failed to fetch ${UTILS_TARBALL}. Did you setup the server?" >&2
         exit 1
     fi
     echo "  -> Installing utilities on system..."
@@ -27,10 +41,10 @@ bootstrap_utils() {
 
 bootstrap_image() {
     echo "==> Installing einar2 image..."
+    mkdir -p "${LOCAL}"
     echo "  -> Fetching tarball from upstream..."
-    curl "${UPSTREAM_IMAGE_URL}" --output "${LOCAL}/${IMAGE_TARBALL}"
-    if [ "$?" -ne 0 ]; then
-        echo "==> ERROR: Failed to fetch. Did you setup the server?"
+    if ! curl -fsSL "${UPSTREAM_IMAGE_URL}" --output "${LOCAL}/${IMAGE_TARBALL}"; then
+        echo "==> ERROR: Failed to fetch ${IMAGE_TARBALL}. Did you setup the server?" >&2
         exit 1
     fi
     echo "  -> Installing image on system..."
@@ -39,18 +53,16 @@ bootstrap_image() {
 
 bootstrap_daemon_docker() {
     echo "  -> Enabling docker daemon..."
-    systemctl enable --now docker.service
-    if [ "$?" -ne 0 ]; then
-        echo "==> ERROR: Failed to start daemon. Is docker installed?"
+    if ! systemctl enable --now docker.service; then
+        echo "==> ERROR: Failed to start daemon. Is docker installed?" >&2
         exit 1
     fi
 }
 
 bootstrap_daemon_einard() {
     echo "  -> Enabling einar daemon..."
-    systemctl enable --now einard.service
-    if [ "$?" -ne 0 ]; then
-        echo "==> ERROR: Failed to start daemon. Is einar2-utils installed?"
+    if ! systemctl enable --now einard.service; then
+        echo "==> ERROR: Failed to start daemon. Is einar2-utils installed?" >&2
         exit 1
     fi
 }
@@ -70,16 +82,16 @@ bootstrap_daemon() {
 bootstrap_group() {
     echo "==> Setting up system groups..."
     echo "  -> Checking if autologin exists..."
-    getent group autologin
-    if [ "$?" -eq 0 ]; then
+    if getent group autologin >/dev/null 2>&1; then
         echo "  -> Found. Skipping."
     else
         echo "  -> Not found. Creating..."
         groupadd -r autologin
     fi
     echo "==> Setting up user groups..."
-    echo "  -> Adding "$(id -un)" to autologin..."
-    gpasswd -a "$(id -un)" autologin
+    USER_NAME="$(id -un)"
+    echo "  -> Adding ${USER_NAME} to autologin..."
+    gpasswd -a "${USER_NAME}" autologin
 }
 
 bootstrap_webui() {
@@ -89,14 +101,25 @@ bootstrap_webui() {
 }
 
 bootstrap_cosmetic() {
-    echo "==> Making cosmetic changes..."
-    echo "  -> Changing wallpaper..."
-    pcmanfm --set-wallpaper="/usr/share/einar2/wallpaper.jpg"
-    sleep 2
-    echo "  -> Adjusting wallpaper..."
-    pcmanfm --wallpaper-mode=fit
-    sleep 2
-
+    echo "==> Making cosmetic changes (${FLAVOR})..."
+    case "${FLAVOR}" in
+        lxde)
+            echo "  -> Changing wallpaper (LXDE/pcmanfm)..."
+            pcmanfm --set-wallpaper="/usr/share/einar2/wallpaper.jpg"
+            sleep 2
+            echo "  -> Adjusting wallpaper..."
+            pcmanfm --wallpaper-mode=fit
+            sleep 2
+            ;;
+        mate)
+            echo "  -> Changing wallpaper (MATE/gsettings)..."
+            if command -v gsettings >/dev/null 2>&1; then
+                gsettings set org.mate.background picture-filename '/usr/share/einar2/wallpaper.jpg' || true
+                gsettings set org.mate.background picture-options 'scaled' || true
+            fi
+            sleep 2
+            ;;
+    esac
 }
 
 bootstrap_utils

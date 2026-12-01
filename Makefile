@@ -124,3 +124,4 @@ image:
 include mk/vm-utils.mk
 include mk/vm-stage1.mk
 include mk/vm-stage2.mk
+include mk/vm-stage2-flavor.mk
