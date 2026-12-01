@@ -1,0 +1,8 @@
+[Trigger]
+Command = labs
+Subcommand = stop
+
+[Action]
+Description = Detaching network namespaces...
+When = PreTransaction
+Exec = einar2 netns detach
