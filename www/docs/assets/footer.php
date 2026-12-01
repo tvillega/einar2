@@ -13,6 +13,18 @@
                             <td style="padding: 1px 8px 1px 0; text-align: right;"><a href="mailto:roarenas@dcc.uchile.cl">Rodrigo Arenas</a></td>
                             <td style="padding: 1px 0;">(project supervisor)</td>
                         </tr>
+                        <tr>
+                            <td style="padding: 1px 8px 1px 0; text-align: right;"><a href="mailto:hcuevas@dcc.uchile.cl">Hernán Cuevas</a></td>
+                            <td style="padding: 1px 0;">(beta tester)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1px 8px 1px 0; text-align: right;"><a href="mailto:ibachman@dcc.uchile.cl">Ivana Bachmann</a></td>
+                            <td style="padding: 1px 0;">(beta tester)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1px 8px 1px 0; text-align: right;"><a href="mailto:ufaundez@dcc.uchile.cl">Ulises Faúndez</a></td>
+                            <td style="padding: 1px 0;">(beta tester)</td>
+                        </tr>
                     </table>
                 </div>
 
