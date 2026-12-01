@@ -56,22 +56,7 @@ labs_open_all() {
     compose_file="${LABS_ROOT}/${lab}/docker-compose.yml"
     containers=""
 
-    lab=$(printf '%s' "$lab" | awk '{ gsub(/[^A-Za-z0-9-]/, "_"); print }')
-
-    sleep 5
-
-    if [ -f "$compose_file" ]; then
-        containers=$(
-            docker compose -f "$compose_file" ps --status running --format '{{.Name}}' 2>/dev/null || true
-        )
-    fi
-
-    if [ -z "$containers" ]; then
-        containers=$(
-            docker ps --filter "status=running" --filter "name=^/e2-${lab}" --format '{{.Names}}' | sort
-        )
-    fi
-
+    containers=$( docker ps --filter "status=running" --filter "name=^/e2-${lab}" --format '{{.Names}}' | sort )
     if [ -z "$containers" ]; then
         echo "warn: no running containers found for lab '$lab'" >&2
         return 0
