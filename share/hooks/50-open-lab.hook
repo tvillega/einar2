@@ -1,8 +1,0 @@
-[Trigger]
-Command = labs
-Subcommand = start
-
-[Action]
-Description = Opening terminals for lab containers...
-When = PostTransaction
-Exec = einar2 labs open-all "$1"
