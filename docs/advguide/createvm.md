@@ -35,8 +35,11 @@ make stage1
 
 (2) Make the *Stage 2* overlay:
 
+> `<flavor> := lxde|mate|headless`
+> Ommiting the variables defaults to `headless`.
+
 ```
-make stage2
+make stage2 FLAVOR=<flavor>
 ```
 
 ### Stage 3
@@ -48,7 +51,7 @@ Creates a *stage 3* overlay that adds and setups `einar2-utils`.
 (1) Create the `qcow2` image:
 
 ```
-qemu-img create -f qcow2 -F qcow2 -b einar2-stage2.img dist/einar2-stage3.img
+qemu-img create -f qcow2 -F qcow2 -b einar2-stage2-<flavor>.img dist/einar2-stage3.img
 ```
 
 (2) Create a script to start the VM:
