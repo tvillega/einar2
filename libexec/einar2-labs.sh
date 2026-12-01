@@ -56,6 +56,8 @@ labs_open_all() {
     compose_file="${LABS_ROOT}/${lab}/docker-compose.yml"
     containers=""
 
+    lab=$(printf '%s' "$lab" | awk '{ gsub(/[^A-Za-z0-9-]/, "_"); print }')
+
     sleep 5
 
     if [ -f "$compose_file" ]; then
@@ -66,7 +68,7 @@ labs_open_all() {
 
     if [ -z "$containers" ]; then
         containers=$(
-            docker ps --status running --filter "name=^/e2-${lab}" --format '{{.Names}}' | sort
+            docker ps --filter "status=running" --filter "name=^/e2-${lab}" --format '{{.Names}}' | sort
         )
     fi
 
