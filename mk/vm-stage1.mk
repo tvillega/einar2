@@ -20,8 +20,8 @@ stage1-disk:
 	fi
 	@set -e; \
 	trap 'echo "==> ERROR: Disk creation or partitioning failed."; rm -f dist/einar2-stage1.img; exit 1' ERR; \
-	echo "  -> Creating 8G QCOW2 image..."; \
-	qemu-img create -f qcow2 dist/einar2-stage1.img 8G; \
+	echo "  -> Creating 16G QCOW2 image..."; \
+	qemu-img create -f qcow2 dist/einar2-stage1.img 16G; \
 	echo "  -> Loading NBD module..."; \
 	modprobe nbd max_part=8; \
 	echo "  -> Connecting image to /dev/nbd0..."; \
@@ -29,7 +29,7 @@ stage1-disk:
 	echo "  -> Partitioning disk with sfdisk..."; \
 	{ \
 		printf "label: gpt\n"; \
-		printf "size=300M, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B\n"; \
+		printf "size=500M, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B\n"; \
 		printf "type=0FC63DAF-8483-4772-8E79-3D69D8477DE4\n"; \
 	} | sfdisk /dev/nbd0; \
 	echo "  -> Disconnecting NBD after partitioning..."; \
