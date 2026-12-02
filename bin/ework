@@ -88,19 +88,19 @@ parser_exec() {
 
     case "$1" in
         einar2)
-            log "executing $*"
+            old_ifs="$IFS"; IFS=' '; log "executing $*"; IFS="$old_ifs"
             shift
             # $REPLY was buffering, we need live stream.
             einar2 "$@"
             ;;
         eterm)
-            log "executing $*"
+            old_ifs="$IFS"; IFS=' '; log "executing $*"; IFS="$old_ifs"
             shift
             RESP=$(eterm "$@")
             reply "DONE"
             ;;
         dhcpcd)
-            log "executing $*"
+            old_ifs="$IFS"; IFS=' '; log "executing $*"; IFS="$old_ifs"
             shift
             dhcpcd -k "$@" ; dhcpcd "$@"
             reply "DONE"
@@ -111,7 +111,7 @@ parser_exec() {
             reply "$RESP"
             ;;
         setxkbmap)
-            log "executing $*"
+            old_ifs="$IFS"; IFS=' '; log "executing $*"; IFS="$old_ifs"
             shift
             setxkbmap "$@"
             reply "DONE"
