@@ -53,10 +53,11 @@ labs_open_one() {
 
 labs_open_all() {
     lab="$1"
+    lab_normalized=$(printf '%s' "${1}" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print }')
     compose_file="${LABS_ROOT}/${lab}/docker-compose.yml"
     containers=""
 
-    containers=$( docker ps --filter "status=running" --filter "name=^/e2-${lab}" --format '{{.Names}}' | sort )
+    containers=$( docker ps --filter "status=running" --filter "name=^/e2-${lab_normalized}" --format '{{.Names}}' | sort )
     if [ -z "$containers" ]; then
         echo "warn: no running containers found for lab '$lab'" >&2
         return 0
@@ -72,7 +73,8 @@ labs_start() {
         echo "usage: labs start <lab>"
         exit 1
     else
-        docker compose -f "${LABS_ROOT}/${1}/docker-compose.yml" --progress plain up -d
+        lab_normalized=$(printf '%s' "${1}" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print }')
+        docker compose -f "${LABS_ROOT}/${lab_normalized}/docker-compose.yml" --progress plain up -d
     fi
 }
 
@@ -81,7 +83,8 @@ labs_stop() {
         echo "usage: labs stop <lab>"
         exit 1
     else
-        docker compose -f "${LABS_ROOT}/${1}/docker-compose.yml" --progress plain down
+        lab_normalized=$(printf '%s' "${1}" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print }')
+        docker compose -f "${LABS_ROOT}/${lab_normalized}/docker-compose.yml" --progress plain down
     fi
 }
 
