@@ -76,6 +76,7 @@ install:
 	install -m 644 etc/xdg/autostart/poke-docker.desktop             $(DESTDIR)/etc/xdg/autostart/poke-docker.desktop
 
 	install -m 644 share/applications/einar2-webui.desktop           $(DESTDIR)/$(datarootdir)/applications/einar2-webui.desktop
+	install -m 644 share/applications/einar2-docs.desktop            $(DESTDIR)/$(datarootdir)/applications/einar2-docs.desktop
 
 	# Patch paths on executables
 	sed -i 's|/libexec|/lib/$(pkgname)|g' $(DESTDIR)$(bindir)/$(pkgname)
@@ -103,6 +104,7 @@ uninstall:
 	rm -f $(DESTDIR)/etc/xdg/autostart/einar2-webui.desktop
 	rm -f $(DESTDIR)/etc/xdg/autostart/poke-docker.desktop
 	rm -f $(DESTDIR)/usr/share/applications/einar2-webui.desktop
+	rm -f $(DESTDIR)/usr/share/applications/einar2-docs.desktop
 
 	rm -rf $(DESTDIR)$(libdir)
 	rm -rf $(DESTDIR)$(datadir)

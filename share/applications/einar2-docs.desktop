@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Einar2 Docs
+Comment=Local website of Einar's documentation
+Exec=sh -c "echo launch docs | socat - UNIX-CONNECT:/var/run/einar2.sock"
+Icon=firefox
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

@@ -63,6 +63,11 @@ parser_launch() {
             launch "$BROWSER" "http://localhost:80"
             reply "DONE"
             ;;
+        docs)
+            log "docs: launching on display"
+            launch "$BROWSER" "http://localhost:80/docs"
+            reply "DONE"
+            ;;
         *)
             log "$1: not recognized as an einar worker launchable" "E"
             reply "FAILED"
