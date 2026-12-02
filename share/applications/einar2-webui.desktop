@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Einar2 WebUI
+Comment=Local website that controls Einar
+Exec=sh -c "echo launch webui | socat - UNIX-CONNECT:/var/run/einar2.sock"
+Icon=firefox
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
