@@ -138,6 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div style="margin-top: 15px;">
             <a href="/setupservices.php<?php echo "?laboratory=" . $_GET['laboratory']; ?>">Previous (Edit Services)</a>
             <a href="/index.php"> | Home</a>
+            <a href="/startlab.php"> | Go to lab manager</a>
         </div>
 
     <?php if ($formSubmitted): ?>
