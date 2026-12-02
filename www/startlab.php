@@ -334,9 +334,7 @@ if ($response !== null && trim($response) !== '') {
             body: 'payload=' + encodeURIComponent(payload)
         })
         .then(response => response.text())
-        .then(data => {
-            window.location.reload();
-        })
+        .then(data => {})
         .catch(error => { console.error('Error:', error); });
     }
 

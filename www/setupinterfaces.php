@@ -79,6 +79,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h2>Step 3 of 4</h2>
 
     <?php
+    $servicesFileFound = $_SERVER['DOCUMENT_ROOT'] . '/labs/' . $labNameNormalized . '/services.json';
+    if (file_exists($servicesFileFound) && $formSubmitted) {
+        echo '    <p>Note that the services editor (step 4) relies on the number of interfaces you set here.</p>';
+    }
+    ?>
+
+    <?php
         foreach ($labData['machines'] as $machineName => $machineNumber):
 
           $machineType  = $machineName . "Type";
@@ -191,14 +198,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             ?>
         </div>
-        <?php
-            $servicesFileFound = $_SERVER['DOCUMENT_ROOT'] . '/labs/' . $labNameNormalized . '/services.json';
-            if (file_exists($servicesFileFound) && $formSubmitted) {
-                echo '<div style="padding-top: 10px;">';
-                echo '    <strong style="color:chocolate;">Warning: Submitting new configurations will undo changes made on the services editor (step 4).</strong>';
-                echo '</div>';
-        }
-        ?>
         <div style="padding-top: 10px;">
             <?php>
         </div>

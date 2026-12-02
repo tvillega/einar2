@@ -9,6 +9,16 @@ if [ -z "${PKG_ROOT_DIR:-}" ]; then
     exit 1
 fi
 
+netns_list_kernel() {
+    echo "-> lsns -t net"
+    lsns -t net
+}
+
+netns_list() {
+    echo "-> ip netns list"
+    ip netns list
+}
+
 netns_attach_one() {
     c="$1"
 
@@ -44,8 +54,7 @@ netns_attach() {
         return $?
     fi
 
-    echo "-> ip net list"
-    ip net list
+    netns_list
 
     echo ":: Attaching einar2 docker containers"
 
@@ -57,8 +66,7 @@ netns_attach() {
         esac
     done
 
-    echo "-> ip net list"
-    ip net list
+    netns_list
 }
 
 netns_detach() {
@@ -67,8 +75,7 @@ netns_detach() {
         return $?
     fi
 
-    echo "-> ip net list"
-    ip net list
+    netns_list
 
     echo ":: Detaching einar2 docker containers"
 
@@ -78,14 +85,10 @@ netns_detach() {
         netns_detach_one "$c"
     done
 
-    echo "-> ip net list"
-    ip net list
+    netns_list
 }
 
-netns_list() {
-    echo "-> lsns -t net"
-    lsns -t net
-}
+
 
 netns_exec() {
     c="${1:-}"
@@ -128,7 +131,7 @@ while [ "${1-}" != "--" ] && [ -n "${1-}" ]; do
             ;;
         list)
             shift
-            netns_list "$@"
+            netns_list_kernel "$@"
             exit 0
             ;;
         exec)

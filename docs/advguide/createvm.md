@@ -41,8 +41,7 @@ make stage2
 
 (3) Build the *Stage 2* DE overlay.
 
-> <flavor> := mate
->           | lxde
+> `<flavor> := mate | lxde`
 
 ```
 make stage2-flavor FLAVOR=<flavor>
@@ -50,7 +49,7 @@ make stage2-flavor FLAVOR=<flavor>
 
 ### Stage 3
 
-Creates a *stage 3* overlay that adds and setups `einar2-utils`.
+Setup `einar2-utils` and `einar2-image`.
 
 #### Preparation
 
@@ -112,8 +111,7 @@ dist/
 > The VM will be available through `spice://localhost:5930`.
 
 ```
-cd $CLONEDIR/dist
-einar2.sh
+./dist/einar2.sh
 ```
 
 (6) Start a basic web server on another terminal:
@@ -121,8 +119,7 @@ einar2.sh
 > It will be accessible inside the VM through `10.0.2.2:8000`.
 
 ```
-cd $CLONEDIR/dist
-python -m http.server
+python -m http.server -d dist
 ```
 
 #### Installation
@@ -133,15 +130,23 @@ python -m http.server
 
 (2) Bootstrap `einar2-utils` and setup Einar2 VM:
 
+> `<flavor> := mate | lxde`
+
 ```
-bootstrap
+bootstrap FLAVOR=<flavor>
 ```
 
 #### Configuration
 
 (1) Do all your customizations in this step.
 
-(2) Trim all empty space to shrink the release image:
+(2) Clean apt cache:
+
+```
+apt autoremove && apt autoclean && apt clean
+```
+
+(3) Trim all empty space to shrink the release image:
 
 > This must always be the last step after you finish configurations.
 
@@ -149,7 +154,11 @@ bootstrap
 fstrim -av
 ```
 
-(7) Shut down the VM.
+(4) Shut down the VM.
+
+```
+poweroff
+```
 
 ### Stage 4
 

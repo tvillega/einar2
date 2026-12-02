@@ -28,6 +28,7 @@ install:
 	install -d $(DESTDIR)$(libdir)
 	install -d $(DESTDIR)$(datadir)
 	install -d $(DESTDIR)$(docdir)
+	install -d $(DESTDIR)/$(datarootdir)
 	install -d $(DESTDIR)$(sysconfdir)
 
 	install -d $(DESTDIR)$(systemdsysdir)
@@ -38,6 +39,7 @@ install:
 	install -d $(DESTDIR)/etc/lightdm/lightdm.conf.d
 	install -d $(DESTDIR)/etc/pam.d
 
+	install -d $(DESTDIR)/$(datarootdir)/applications
 	install -d $(DESTDIR)$(datadir)/archetypes
 	install -d $(DESTDIR)$(datadir)/hooks
 	install -d $(DESTDIR)$(datadir)/labs
@@ -52,6 +54,7 @@ install:
 	install -m 644 etc/einard.conf        $(DESTDIR)$(sysconfdir)/einard.conf
 	install -m 644 etc/webui.json         $(DESTDIR)$(sysconfdir)/webui.json
 
+	install -m 644 share/applications/*   $(DESTDIR)
 	install -m 644 share/archetypes/*     $(DESTDIR)$(datadir)/archetypes/
 	install -m 644 share/compose.yml      $(DESTDIR)$(datadir)/
 	install -m 644 share/wallpaper.jpg    $(DESTDIR)$(datadir)/
@@ -71,6 +74,9 @@ install:
 
 	install -m 644 etc/xdg/autostart/einar2-webui.desktop            $(DESTDIR)/etc/xdg/autostart/einar2-webui.desktop
 	install -m 644 etc/xdg/autostart/poke-docker.desktop             $(DESTDIR)/etc/xdg/autostart/poke-docker.desktop
+
+	install -m 644 share/applications/einar2-webui.desktop           $(DESTDIR)/$(datarootdir)/applications/einar2-webui.desktop
+	install -m 644 share/applications/einar2-docs.desktop            $(DESTDIR)/$(datarootdir)/applications/einar2-docs.desktop
 
 	# Patch paths on executables
 	sed -i 's|/libexec|/lib/$(pkgname)|g' $(DESTDIR)$(bindir)/$(pkgname)
@@ -93,9 +99,12 @@ uninstall:
 	rm -f $(DESTDIR)$(dockerovrdir)/override.conf
 	rm -f $(DESTDIR)/etc/profile.d/einar2-utils.sh
 	rm -f $(DESTDIR)/etc/lightdm/lightdm.conf.d/einar2.conf
+	rm -f $(DESTDIR)/etc/pam.d/lightdm-autologin
 	rm -f $(DESTDIR)$(systemdsysdir)/einard.service
 	rm -f $(DESTDIR)/etc/xdg/autostart/einar2-webui.desktop
 	rm -f $(DESTDIR)/etc/xdg/autostart/poke-docker.desktop
+	rm -f $(DESTDIR)/usr/share/applications/einar2-webui.desktop
+	rm -f $(DESTDIR)/usr/share/applications/einar2-docs.desktop
 
 	rm -rf $(DESTDIR)$(libdir)
 	rm -rf $(DESTDIR)$(datadir)

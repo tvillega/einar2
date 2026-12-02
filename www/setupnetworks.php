@@ -98,6 +98,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <h2>Step 2 of 4</h2>
+        <p>Note that a network gateway is what allows your laboratory to reach the internet e.g. yahoo.com</p>
+        <p>For example if your network is <code>n.n.n.n</code> you can set <code>n.n.n.244</code> as network gateway.</p>
 
         <?php for ($i = 0; $i <= $switchesNumber; $i++): ?>
             <fieldset style="background-color: #F8F8FF;">

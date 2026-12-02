@@ -24,6 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   $data = [
     'lab_name'  => $labName,
+    'lab_normalized' => $labNameNormalized,
     'lab_dir'   => $labDir,
     'switches'  => $switches,
     'machines'  => $machines
