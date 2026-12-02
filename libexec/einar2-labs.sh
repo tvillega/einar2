@@ -72,7 +72,7 @@ labs_start() {
         echo "usage: labs start <lab>"
         exit 1
     else
-        docker compose -f "${LABS_ROOT}/${1}/docker-compose.yml" --progress plain up
+        docker compose -f "${LABS_ROOT}/${1}/docker-compose.yml" --progress plain up -d
     fi
 }
 
