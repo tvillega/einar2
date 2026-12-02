@@ -8,38 +8,38 @@ Einar2 provides a utility command to attach those namespaces to your system.
 Once your containers are up and running, check their existence on the host.
 
 ```
-lsns -t net
+einar2 netns list
 ```
 
 Knowing that, you can now let einar2 attach them to your system:
 
 ```
-netns attach
+einar2 netns attach
 ```
 
 List the network namespaces again and you'll find that each of them now has as alias the container's name:
 
 ```
-lsns -t net
+einar2 netns list
 ```
 
 This allows you to check the interfaces available inside the containers, as well as their configured routes:
 
 ```
-ip netns exec <container-name> ip link show
-ip netns exec <container-name> ip route show
+einar2 netns peek <container-name> ip link show
+einar2 netns peek <container-name> ip route show
 ```
 
 You can also run a new process under that namespaces and it will have the same network restrictions as your container:
 
 ```
-nsenter --net=/run/netns/<container-name> <command>
+einar2 netns exec <container-name> <command>
 ```
 
 To detach the network namespaces from your system, run the following:
 
 ```
-netns detach
+einar2 netns detach
 ```
 
 If you don't do this before spinning down the containers, the network namespaces will linger on your system.
