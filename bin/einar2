@@ -74,7 +74,7 @@ cmd_netns() {
 }
 
 
-cmd="$1"
+cmd="${1:-}"
 
 if [ -z "$cmd" ] ; then
   "$PKG_LIB_DIR/einar2-help.sh" help
