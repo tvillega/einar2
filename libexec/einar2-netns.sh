@@ -9,6 +9,10 @@ if [ -z "${PKG_ROOT_DIR:-}" ]; then
     exit 1
 fi
 
+normalize_labname() {
+    printf '%s' "$1" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print }'
+}
+
 netns_list_kernel() {
     echo "-> lsns -t net"
     lsns -t net
@@ -20,7 +24,11 @@ netns_list() {
 }
 
 netns_attach_one() {
-    c="$1"
+    c="${1:-}"
+    if [ -z "$c" ]; then
+        echo "usage: netns attach container <container-name>" >&2
+        return 1
+    fi
 
     if [ -e "/run/netns/$c" ]; then
         echo "Skipping $c (already attached)"
@@ -38,7 +46,11 @@ netns_attach_one() {
 }
 
 netns_detach_one() {
-    c="$1"
+    c="${1:-}"
+    if [ -z "$c" ]; then
+        echo "usage: netns detach container <container-name>" >&2
+        return 1
+    fi
 
     if [ -e "/run/netns/$c" ]; then
         echo "Detaching $c"
@@ -48,33 +60,25 @@ netns_detach_one() {
     fi
 }
 
-netns_attach() {
-    if [ "$#" -gt 0 ]; then
-        netns_attach_one "$1"
-        return $?
-    fi
-
+netns_attach_all() {
     netns_list
 
     echo ":: Attaching einar2 docker containers"
 
+    rc=0
     for c in $(docker ps --format '{{.Names}}'); do
         case "$c" in
             e2-*)
-                netns_attach_one "$c" || true
+                netns_attach_one "$c" || rc=1
                 ;;
         esac
     done
 
     netns_list
+    return "$rc"
 }
 
-netns_detach() {
-    if [ "$#" -gt 0 ]; then
-        netns_detach_one "$1"
-        return $?
-    fi
-
+netns_detach_all() {
     netns_list
 
     echo ":: Detaching einar2 docker containers"
@@ -86,9 +90,116 @@ netns_detach() {
     done
 
     netns_list
+    return 0
 }
 
+netns_detach_lab() {
+    raw_lab="${1:-}"
+    if [ -z "$raw_lab" ]; then
+        echo "usage: netns detach lab <lab-name>" >&2
+        return 1
+    fi
 
+    lab_normalized=$(normalize_labname "$raw_lab")
+    prefix="e2-${lab_normalized}-"
+
+    echo ":: Detaching existing namespaces for lab '$lab_normalized' (${prefix}*)"
+
+    found=0
+    for ns_path in /run/netns/"${prefix}"*; do
+        [ -e "$ns_path" ] || continue
+        found=1
+        c="${ns_path##*/}"
+        netns_detach_one "$c"
+    done
+
+    if [ "$found" -eq 0 ]; then
+        echo "No existing namespaces found for lab '$lab_normalized'"
+    fi
+
+    return 0
+}
+
+netns_attach_lab() {
+    raw_lab="${1:-}"
+    if [ -z "$raw_lab" ]; then
+        echo "usage: netns attach lab <lab-name>" >&2
+        return 1
+    fi
+
+    lab_normalized=$(normalize_labname "$raw_lab")
+    prefix="e2-${lab_normalized}-"
+
+    netns_detach_lab "$lab_normalized"
+
+    echo ":: Attaching running containers for lab '$lab_normalized' (${prefix}*)"
+    rc=0
+    found=0
+    for c in $(docker ps --format '{{.Names}}'); do
+        case "$c" in
+            "${prefix}"*)
+                found=1
+                netns_attach_one "$c" || rc=1
+                ;;
+        esac
+    done
+
+    if [ "$found" -eq 0 ]; then
+        echo "Warning: No running containers found matching '${prefix}*'" >&2
+        return 1
+    fi
+
+    netns_list
+    return "$rc"
+}
+
+netns_attach_cmd() {
+    target="${1:-}"
+    case "$target" in
+        container)
+            shift
+            netns_attach_one "${1:-}"
+            return $?
+            ;;
+        lab)
+            shift
+            netns_attach_lab "${1:-}"
+            return $?
+            ;;
+        ""|all)
+            netns_attach_all
+            return $?
+            ;;
+        *)
+            "$PKG_LIB_DIR/einar2-help.sh" netns
+            return 1
+            ;;
+    esac
+}
+
+netns_detach_cmd() {
+    target="${1:-}"
+    case "$target" in
+        container)
+            shift
+            netns_detach_one "${1:-}"
+            return $?
+            ;;
+        lab)
+            shift
+            netns_detach_lab "${1:-}"
+            return $?
+            ;;
+        ""|all)
+            netns_detach_all
+            return $?
+            ;;
+        *)
+            "$PKG_LIB_DIR/einar2-help.sh" netns
+            return 1
+            ;;
+    esac
+}
 
 netns_exec() {
     c="${1:-}"
@@ -121,28 +232,28 @@ while [ "${1-}" != "--" ] && [ -n "${1-}" ]; do
     case "$1" in
         attach)
             shift
-            netns_attach "$@"
-            exit 0
+            netns_attach_cmd "$@"
+            exit $?
             ;;
         detach)
             shift
-            netns_detach "$@"
-            exit 0
+            netns_detach_cmd "$@"
+            exit $?
             ;;
         list)
             shift
             netns_list_kernel "$@"
-            exit 0
+            exit $?
             ;;
         exec)
             shift
             netns_exec "$@"
-            exit 0
+            exit $?
             ;;
         peek)
             shift
             netns_peek "$@"
-            exit 0
+            exit $?
             ;;
         *)
             "$PKG_LIB_DIR/einar2-help.sh" netns

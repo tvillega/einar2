@@ -5,4 +5,4 @@ Subcommand = start
 [Action]
 Description = Attaching network namespaces...
 When = PostTransaction
-Exec = sleep 5 && einar2 netns attach
+Exec = einar2 netns attach lab $1
