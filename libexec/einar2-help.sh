@@ -89,37 +89,39 @@ usage: einar2 netns <command>
 
 Inspect and execute commands inside e2-* container network namespaces.
 
-  <command> := attach
-             | detach
+  <command> := attach [<target>]
+             | detach [<target>]
              | list
              | exec <container> <cmd...>
-             | peek <container> [nsenter-opts...] [cmd...]
+             | peek <container> [nsenter-opts...] <cmd...>
+
+  <target>  := container <name>
+             | lab <lab-name>
+             | all
 
 Subcommands:
 
   attach : bind running e2-* container network namespaces to /run/netns/<name>
   detach : remove attached e2-* entries from /run/netns/
-  list   : show active network namespaces on the host (lsns -t net)
-
-  exec   : full namespace environment (ip netns exec)
-           - remounts /sys for the container netns and isolates mounts/IPC
-           - applies /etc/netns/<name>/ overrides and namespace hostname
-           - best for testing as if inside an isolated host environment
-
-  peek   : direct network namespace entry (nsenter --net=/run/netns/<name>)
-           - switches only the network stack; keeps host /sys, /etc, and binaries
-           - lets you run host tools (tcpdump, ss, curl, ip) on minimal containers
-           - defaults to an interactive shell when [cmd...] is omitted
-           - accepts extra nsenter flags before [cmd...] (e.g. --uts, --mount, --pid)
+  list   : show active network namespaces in the kernel
+  exec   : run a command inside the full network namespace environment
+  peek   : run a command inside the network namespace (for quick `ip` checks)
 
 Examples:
 
-  einar2 netns attach
-  einar2 netns peek e2-web
-  einar2 netns peek e2-router ip route
-  einar2 netns peek e2-web tcpdump -i any -nn -w /tmp/e2-web.pcap
-  einar2 netns peek e2-api ss -tulnp
-  einar2 netns exec e2-web ls /sys/class/net
+  einar2 netns attach all
+  einar2 netns attach container e2-ospf_lab_01-router-R1
+  einar2 netns attach lab e2-ospf_lab_01
+
+  einar2 netns detach all
+  einar2 netns detach lab e2-ospf_lab_01
+  einar2 netns detach container e2-ospf_lab_01-router-R1
+
+  einar2 netns peek e2-ospf_lab_01-router-R1 ip addr
+  einar2 netns peek e2-ospf_lab_01-router-R1 ip route
+
+  einar2 netns exec e2-ospf_lab_01-router-R1 ls /sys/class/net
+  einar2 netns exec e2-ospf_lab_01-router-R1 cat /etc/resolv.conf
 EOF
 }
 
