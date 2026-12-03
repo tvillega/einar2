@@ -103,7 +103,7 @@ netns_detach_lab() {
     lab_normalized=$(normalize_labname "$raw_lab")
     prefix="e2-${lab_normalized}-"
 
-    echo ":: Detaching existing namespaces for lab '$lab_normalized' (${prefix}*)"
+    echo ":: Detaching existing namespaces for $lab_normalized"
 
     found=0
     for ns_path in /run/netns/"${prefix}"*; do
@@ -114,7 +114,7 @@ netns_detach_lab() {
     done
 
     if [ "$found" -eq 0 ]; then
-        echo "No existing namespaces found for lab '$lab_normalized'"
+        echo "No existing namespaces found for $lab_normalized"
     fi
 
     return 0
@@ -132,7 +132,7 @@ netns_attach_lab() {
 
     netns_detach_lab "$lab_normalized"
 
-    echo ":: Attaching running containers for lab '$lab_normalized' (${prefix}*)"
+    echo ":: Attaching running containers for $lab_normalized"
     rc=0
     found=0
     for c in $(docker ps --format '{{.Names}}'); do
@@ -145,7 +145,7 @@ netns_attach_lab() {
     done
 
     if [ "$found" -eq 0 ]; then
-        echo "Warning: No running containers found matching '${prefix}*'" >&2
+        echo "Warning: No running containers found for $lab_normalized" >&2
         return 1
     fi
 

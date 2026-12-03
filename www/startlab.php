@@ -155,7 +155,7 @@ if ($response !== null && trim($response) !== '') {
                                         $stopCommand  = 'exec einar2 labs stop ' . $labName;
                                     ?>
 
-                                    <button onclick="callStreamingEinarDaemon(event, '<?php echo htmlspecialchars($startCommand, ENT_QUOTES); ?>')" style="padding: 4px 10px; cursor: pointer; margin-right: 5px;">
+                                    <button onclick="callFancyEinarDaemon(event, '<?php echo htmlspecialchars($startCommand, ENT_QUOTES); ?>')" style="padding: 4px 10px; cursor: pointer; margin-right: 5px;">
                                         Start
                                     </button>
 
@@ -211,10 +211,21 @@ if ($response !== null && trim($response) !== '') {
                 echo '<div style="margin: 0 auto; width: 80%;">';
 
                 foreach ($groupedContainers as $labGroupName => $containers) {
+                    $attachCommand = htmlspecialchars('exec einar2 netns attach lab ' . $labGroupName, ENT_QUOTES);
+                    $detachCommand = htmlspecialchars('exec einar2 netns detach lab ' . $labGroupName, ENT_QUOTES);
         ?>
                     <details style="margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; overflow: hidden;">
-                        <summary style="padding: 10px 15px; background-color: #f4f4f4; font-family: monospace; font-weight: bold; cursor: pointer; user-select: none;">
-                            Lab: <?php echo htmlspecialchars($labGroupName); ?> (<?php echo count($containers); ?> containers)
+                        <summary style="display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background-color: #f4f4f4; font-family: monospace; font-weight: bold; cursor: pointer; user-select: none;">
+                            <span>
+                                Lab: <?php echo htmlspecialchars($labGroupName); ?> (<?php echo count($containers); ?> containers)
+                            </span>
+
+                            <?php if ($labGroupName != $outcastContainersGroupName): ?>
+                                <span style="display: inline-flex; gap: 12px; font-weight: normal; font-size: 0.9em;">
+                                    <a href="#" onclick="event.preventDefault(); event.stopPropagation(); callStreamingEinarDaemon(event, '<?php echo $attachCommand; ?>');" style="color: #0056b3; text-decoration: underline;">Attach netns</a>
+                                    <a href="#" onclick="event.preventDefault(); event.stopPropagation(); callStreamingEinarDaemon(event, '<?php echo $detachCommand; ?>');" style="color: #0056b3; text-decoration: underline;">Detach netns</a>
+                                </span>
+                            <?php endif; ?>
                         </summary>
 
                         <table style="width: 100%; border-collapse: collapse; text-align: left; font-family: monospace; background: #fff;">
