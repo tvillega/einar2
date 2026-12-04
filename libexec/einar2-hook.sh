@@ -38,21 +38,16 @@ parse_hook_field() {
     ' "$file"
 }
 
-run_matching_hooks() {
-    cmd="$1" ; shift
-    phase_num="$1" ; shift
-    subcmd="${1:-*}"
-    [ "$#" -gt 0 ] && shift
+run_hooks_in_dir() {
+    hook_dir="$1"
+    cmd="$2"
+    phase="$3"
+    subcmd="$4"
+    shift 4
 
-    if [ "$phase_num" -lt 0 ]; then
-        phase="PreTransaction"
-    else
-        phase="PostTransaction"
-    fi
+    [ -d "$hook_dir" ] || return 0
 
-    [ -d "${PKG_HOOK_DIR:-}" ] || return 0
-
-    for hook_file in "$PKG_HOOK_DIR"/*.hook; do
+    for hook_file in "$hook_dir"/*.hook; do
         [ -f "$hook_file" ] || continue
 
         h_cmd=$(parse_hook_field "$hook_file" "Trigger" "Command")
@@ -76,6 +71,27 @@ run_matching_hooks() {
 
         sh -c "$h_exec" _ "$@"
     done
+}
+
+run_matching_hooks() {
+    cmd="$1" ; shift
+    phase_num="$1" ; shift
+    subcmd="${1:-*}"
+    [ "$#" -gt 0 ] && shift
+
+    if [ "$phase_num" -lt 0 ]; then
+        phase="PreTransaction"
+    else
+        phase="PostTransaction"
+    fi
+
+    if [ -n "${PKG_HOOK_DIR:-}" ]; then
+        run_hooks_in_dir "$PKG_HOOK_DIR" "$cmd" "$phase" "$subcmd" "$@"
+    fi
+
+    if [ -n "${USER_HOOK_DIR:-}" ]; then
+        run_hooks_in_dir "$USER_HOOK_DIR" "$cmd" "$phase" "$subcmd" "$@"
+    fi
 }
 
 [ "$#" -lt 2 ] && exit 0
