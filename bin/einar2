@@ -89,6 +89,10 @@ if [ -z "$cmd" ] ; then
   "$PKG_LIB_DIR/einar2-help.sh" help
   exit
 
+elif [ "$cmd" = "init" ] ; then
+  shift
+  cmd_init "${@}"
+
 elif [ "$cmd" = "selfupdate" ] ; then
   shift
   cmd_init update
