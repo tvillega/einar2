@@ -9,6 +9,8 @@ if [ -z "${PKG_ROOT_DIR:-}" ]; then
     exit 1
 fi
 
+_conf_root="${CONF_ROOT:-/root/Desktop/config}"
+
 init_unload_webui() {
     echo "  -> Unloading webui..."
     docker compose -f "${PKG_SHARE_DIR}/compose.yml" down
@@ -77,20 +79,48 @@ init_daemon() {
     init_daemon_einard
 }
 
-init_selfupdate() {
+init_update() {
     init_utils
     init_daemon_reload
     init_daemon_einard
     init_image
 }
 
+init_backup_copy() {
+    [ -d "$_conf_root" ] || return 0
+
+    for _f in webui.json einar2.conf einard.conf; do
+        case "$1" in
+            save) _src="$PKG_ETC_DIR/$_f"; _dst="$_conf_root/$_f.bak" ;;
+            load) _src="$_conf_root/$_f.bak"; _dst="$PKG_ETC_DIR/$_f" ;;
+        esac
+        if [ -f "$_src" ]; then
+            rm -f "$_dst" 2>/dev/null
+            cp "$_src" "$_dst" 2>/dev/null || printf '%s\n' "couldn't copy $_src to $_dst" >&2
+        fi
+    done
+    return 0
+}
+
+init_backup() {
+    case "${1:-}" in
+        save|load)
+            init_backup_copy "$1"
+            ;;
+        *)
+            printf '%s\n' "usage: backup save|load" >&2
+            return 0
+            ;;
+    esac
+}
+
 [ -z "${1-}" ] && exit 0
 
 while [ "${1-}" != "--" ] && [ -n "${1-}" ]; do
     case "$1" in
-        selfupdate)
+        update)
             shift
-            init_selfupdate "$@"
+            init_update "$@"
             exit 0
             ;;
         utils)
@@ -101,6 +131,11 @@ while [ "${1-}" != "--" ] && [ -n "${1-}" ]; do
         image)
             shift
             init_image "$@"
+            exit 0
+            ;;
+        backup)
+            shift
+            init_backup "$@"
             exit 0
             ;;
         *)

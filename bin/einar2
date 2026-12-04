@@ -91,7 +91,7 @@ if [ -z "$cmd" ] ; then
 
 elif [ "$cmd" = "selfupdate" ] ; then
   shift
-  cmd_init selfupdate
+  cmd_init update
 
 elif [ "$cmd" = "cgroups" ] ; then
   shift
