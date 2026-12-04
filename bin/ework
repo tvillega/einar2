@@ -4,16 +4,20 @@ set -eu
 IFS='
 	'
 
-# settings overrides
-[ -f /etc/einar2/einard.conf ] && . /etc/einar2/einard.conf
-[ -f /usr/local/etc/einar2/einard.conf ] && . /usr/local/etc/einar2/einard.conf
-[ -f ~/.einard.conf ] && . ~/.einard.conf
-
 # systemd unit does not set $HOME
 HOME="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
-
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-[ -f "$XDG_CONFIG_HOME/einar2/einard.conf" ] && . "$XDG_CONFIG_HOME/einar2/einard.conf"
+
+# We need at least one original conf to cascade others !!
+[ -r /etc/einar2/einard.conf ] && . /etc/einar2/einard.conf
+[ -r /usr/local/etc/einar2/einard.conf ] && . /usr/local/etc/einar2/einard.conf
+[ -r "$HOME/.einard.conf" ] && . "$HOME/.einard.conf"
+[ -r "$XDG_CONFIG_HOME/einar2/einard.conf" ] && . "$XDG_CONFIG_HOME/einar2/einard.conf"
+
+# Cascading user preferences
+if [ -n "${CONF_ROOT:-}" ] && [ -r "${CONF_ROOT}/einard.conf" ]; then
+    . "${CONF_ROOT}/einard.conf"
+fi
 
 launch() {
     nohup "$@" >> /dev/null 2>&1 &
@@ -96,7 +100,7 @@ parser_exec() {
         eterm)
             old_ifs="$IFS"; IFS=' '; log "executing $*"; IFS="$old_ifs"
             shift
-            RESP=$(eterm "$@")
+            eterm "$@"
             reply "DONE"
             ;;
         dhcpcd)
@@ -107,8 +111,8 @@ parser_exec() {
             ;;
         dnsfix)
             log "executing dnsfix"
-            RESP=$(rm /etc/resolv.conf && echo "nameserver 8.8.8.8" > /etc/resolv.conf)
-            reply "$RESP"
+            rm /etc/resolv.conf && printf "nameserver 8.8.8.8\n" > /etc/resolv.conf
+            reply "DONE"
             ;;
         setxkbmap)
             old_ifs="$IFS"; IFS=' '; log "executing $*"; IFS="$old_ifs"

@@ -19,20 +19,26 @@ export PKG_ETC_DIR
 
 PKG_ARCH_DIR=$( cd "${PKG_SHARE_DIR}/archetypes" ; pwd -P )
 PKG_HOOK_DIR=$( cd "${PKG_SHARE_DIR}/hooks" ; pwd -P )
-
-export PKG_ARCH_DIR
-export PKG_HOOK_DIR
-
-# settings overrides
-[ -f /etc/einar2/einar2.conf ] && . /etc/einar2/einar2.conf
-[ -f /usr/local/etc/einar2/einar2.conf ] && . /usr/local/etc/einar2/einar2.conf
-[ -f ~/.einar2.conf ] && . ~/.einar2.conf
+PKG_MCHN_DIR=$( cd "${PKG_SHARE_DIR}/machines" ; pwd -P )
 
 # systemd unit does not set $HOME
 HOME="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
-
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-[ -f "$XDG_CONFIG_HOME/einar2/einar2.conf" ] && . "$XDG_CONFIG_HOME/einar2/einar2.conf"
+
+# We need at least one original conf to cascade others !!
+[ -r /etc/einar2/einar2.conf ] && . /etc/einar2/einar2.conf
+[ -r "${PKG_ETC_DIR}/einar2.conf" ] && . "${PKG_ETC_DIR}/einar2.conf"
+[ -r "$HOME/.einar2.conf" ] && . "$HOME/.einar2.conf"
+[ -r "$XDG_CONFIG_HOME/einar2/einar2.conf" ] && . "$XDG_CONFIG_HOME/einar2/einar2.conf"
+
+# Cascading user preferences
+if [ -n "${CONF_ROOT:-}" ] && [ -r "${CONF_ROOT}/einar2.conf" ]; then
+    . "${CONF_ROOT}/einar2.conf"
+fi
+
+export PKG_ARCH_DIR USER_ARCH_DIR
+export PKG_HOOK_DIR USER_HOOK_DIR
+export PKG_MCHN_DIR USER_MCHN_DIR
 
 export LOCAL UPSTREAM
 export UTILS_TARBALL IMAGE_TARBALL
