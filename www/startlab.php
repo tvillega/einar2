@@ -11,7 +11,7 @@ if (!$settingsData["einar2"]["jailbreak"]) {
   die("Action forbidden: container isolated from host");
 }
 
-$command = 'echo exec einar2 labs list all | socat - UNIX-CONNECT:' . escapeshellarg($settingsData["einard"]["socket"]);
+$command = 'echo exec einar2 labs list --json all | socat - UNIX-CONNECT:' . escapeshellarg($settingsData["einard"]["socket"]);
 $response = shell_exec($command);
 
 $phpArray = [];
