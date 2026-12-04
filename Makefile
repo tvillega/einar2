@@ -42,6 +42,7 @@ install:
 	install -d $(DESTDIR)/$(datarootdir)/applications
 	install -d $(DESTDIR)$(datadir)/archetypes
 	install -d $(DESTDIR)$(datadir)/hooks
+	install -d $(DESTDIR)$(datadir)/machines
 	install -d $(DESTDIR)$(datadir)/labs
 	install -d $(DESTDIR)$(docdir)/advguide
 
@@ -57,8 +58,9 @@ install:
 	install -m 644 share/applications/*   $(DESTDIR)
 	install -m 644 share/archetypes/*     $(DESTDIR)$(datadir)/archetypes/
 	install -m 644 share/compose.yml      $(DESTDIR)$(datadir)/
-	install -m 644 share/wallpaper.jpg    $(DESTDIR)$(datadir)/
 	install -m 755 share/hooks/*          $(DESTDIR)$(datadir)/hooks/
+	install -m 755 share/machines/*       $(DESTDIR)$(datadir)/machines/
+	install -m 644 share/wallpaper.jpg    $(DESTDIR)$(datadir)/
 
 	install -m 755 libexec/*              $(DESTDIR)$(libdir)/
 
