@@ -8,16 +8,8 @@ IFS='
 HOME="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-# We need at least one original conf to cascade others !!
-[ -r /etc/einar2/einard.conf ] && . /etc/einar2/einard.conf
-[ -r /usr/local/etc/einar2/einard.conf ] && . /usr/local/etc/einar2/einard.conf
-[ -r "$HOME/.einard.conf" ] && . "$HOME/.einard.conf"
-[ -r "$XDG_CONFIG_HOME/einar2/einard.conf" ] && . "$XDG_CONFIG_HOME/einar2/einard.conf"
-
-# Cascading user preferences
-if [ -n "${CONF_ROOT:-}" ] && [ -r "${CONF_ROOT}/einard.conf" ]; then
-    . "${CONF_ROOT}/einard.conf"
-fi
+[ -r /etc/einar2/einar2.conf ] && . /etc/einar2/einar2.conf
+[ -r "${PKG_ETC_DIR}/einard.conf" ] && . "${PKG_ETC_DIR}/einard.conf"
 
 launch() {
     nohup "$@" >> /dev/null 2>&1 &

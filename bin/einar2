@@ -25,16 +25,8 @@ PKG_MCHN_DIR=$( cd "${PKG_SHARE_DIR}/machines" ; pwd -P )
 HOME="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-# We need at least one original conf to cascade others !!
 [ -r /etc/einar2/einar2.conf ] && . /etc/einar2/einar2.conf
 [ -r "${PKG_ETC_DIR}/einar2.conf" ] && . "${PKG_ETC_DIR}/einar2.conf"
-[ -r "$HOME/.einar2.conf" ] && . "$HOME/.einar2.conf"
-[ -r "$XDG_CONFIG_HOME/einar2/einar2.conf" ] && . "$XDG_CONFIG_HOME/einar2/einar2.conf"
-
-# Cascading user preferences
-if [ -n "${CONF_ROOT:-}" ] && [ -r "${CONF_ROOT}/einar2.conf" ]; then
-    . "${CONF_ROOT}/einar2.conf"
-fi
 
 export PKG_ARCH_DIR USER_ARCH_DIR
 export PKG_HOOK_DIR USER_HOOK_DIR
@@ -44,7 +36,7 @@ export LOCAL UPSTREAM
 export UTILS_TARBALL IMAGE_TARBALL
 export UPSTREAM_UTILS_URL UPSTREAM_IMAGE_URL
 
-export LABS_ROOT
+export LABS_ROOT CONF_ROOT
 
 cmd_cgroups() {
   if [ "$#" -eq 0 ] ; then
