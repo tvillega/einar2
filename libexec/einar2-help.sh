@@ -56,14 +56,17 @@ usage: einar2 labs <command>
 
 Manage docker compose laboratories and container shells.
 
-  <command> := list all
-             | open  <container-name>
+  <command> := list [--json|--plain|--short] <target>
+             | open container <container-name>
              | start <lab>
              | stop  <lab>
 
+  <target>  := all
+             | <lab-name>
+
 Subcommands:
 
-  list  : output all lab containers as JSON
+  list  : list einar2 containers
   open  : open an interactive terminal inside <container-name>
   start : bring up <lab> from ${LABS_ROOT}/<lab>/docker-compose.yml
   stop  : tear down <lab> from ${LABS_ROOT}/<lab>/docker-compose.yml
@@ -77,8 +80,9 @@ Subcommands:
 Examples:
 
   einar2 labs start lab1
-  einar2 labs list
-  einar2 labs open e2-lab1-router
+  einar2 labs list --json all
+  einar2 labs list lab1
+  einar2 labs open container e2-lab1-router
   einar2 labs stop lab1
 EOF
 }
