@@ -1,0 +1,8 @@
+[Trigger]
+Command = init
+Subcommand = update
+
+[Action]
+Description = Backing up your preferences...
+When = PreTransaction
+Exec = einar2 init backup save
