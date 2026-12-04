@@ -290,7 +290,7 @@ if ($response !== null && trim($response) !== '') {
                                                     $btnStyle .= ' opacity: 0.5; background-color: #eee; color: #888; border: 1px solid #ccc;';
                                                 }
                                             ?>
-                                            <button onclick="callEinarDaemon(event, 'exec einar2 labs open <?php echo htmlspecialchars($rawNameValue, ENT_QUOTES); ?>')" style="<?php echo $btnStyle; ?>" <?php echo $isRunning ? '' : 'disabled'; ?>>Open</button>
+                                            <button onclick="callEinarDaemon(event, 'exec einar2 labs open container <?php echo htmlspecialchars($rawNameValue, ENT_QUOTES); ?>')" style="<?php echo $btnStyle; ?>" <?php echo $isRunning ? '' : 'disabled'; ?>>Open</button>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
