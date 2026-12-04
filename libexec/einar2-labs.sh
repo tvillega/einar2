@@ -190,7 +190,7 @@ while [ "${1-}" != "--" ] && [ -n "${1-}" ]; do
             exit $?
             ;;
         *)
-            "$PKG_LIB_DIR/e2-help.sh" labs
+            "$PKG_LIB_DIR/einar2-help.sh" labs
             exit 1
             ;;
     esac
