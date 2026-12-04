@@ -26,6 +26,35 @@ Authored by Tom Villegas (tvillega)
 EOF
 }
 
+print_help_cgroups() {
+cat << 'EOF'
+usage: einar2 cgroups <command>
+
+Inspect cgroup v2 paths and resource usage for containers.
+
+  <command> := route <container-name>
+             | stat  <container-name> <controller>
+
+  <controller> := cpu
+                | io
+                | mem
+                | proc
+
+Subcommands:
+
+  route : print the cgroup v2 directory path for <container-name>
+  stat  : display formatted resource metrics for <controller>
+
+Examples:
+
+  einar2 cgroups route e2-lab1-router
+  einar2 cgroups stat e2-lab1-router cpu
+  einar2 cgroups stat e2-lab1-router mem
+  einar2 cgroups stat e2-lab1-router io
+  einar2 cgroups stat e2-lab1-router proc
+EOF
+}
+
 print_help_init() {
 cat << 'EOF'
 usage: einar2 init <command>
@@ -135,6 +164,10 @@ while [ "${1-}" != "--" ] && [ -n "${1-}" ]; do
     case "$1" in
         help)
             print_help
+            exit 0
+            ;;
+        cgroups)
+            print_help_cgroups
             exit 0
             ;;
         init)
