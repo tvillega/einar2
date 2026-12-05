@@ -94,7 +94,7 @@ install:
 	for bin in $(pkgname) einard ework; do \
 		sed -i 's|/libexec|/lib/$(pkgname)|g' $(DESTDIR)$(bindir)/$$bin; \
 		sed -i 's|/share|/share/$(pkgname)|g' $(DESTDIR)$(bindir)/$$bin; \
-		sed -i 's|/etc|/$(etc_patch_rel)|g' $(DESTDIR)$(bindir)/$$bin; \
+		sed -i '/PKG_ETC_DIR=/s|/etc|/$(etc_patch_rel)|g' $(DESTDIR)$(bindir)/$$bin; \
 	done
 
 	# Package manifest for better uninstallation
