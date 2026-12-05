@@ -1,0 +1,8 @@
+[Trigger]
+Command = init
+Subcommand = update
+
+[Action]
+Description = Loading your preferences...
+When = PostTransaction
+Exec = einar2 init backup load
