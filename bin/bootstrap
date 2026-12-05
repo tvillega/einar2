@@ -10,7 +10,7 @@ SKIP_FETCH=0
 
 usage() {
     cat >&2 <<'EOF'
-Usage: bootstrap [-L|-U] FLAVOR=<lxde|mate>
+Usage: bootstrap [-L|-U] FLAVOR=<lxde|mate|xfce>
 
 Options:
   -L    Local: re-install tarballs already present on /root/Desktop
@@ -18,7 +18,7 @@ Options:
 
 Examples:
   bootstrap FLAVOR=lxde
-  bootstrap -L FLAVOR=lxde
+  bootstrap -L FLAVOR=xfce
 EOF
 }
 
@@ -42,8 +42,11 @@ case "$FLAVOR_ARG" in
     FLAVOR=mate)
         FLAVOR="mate"
         ;;
+    FLAVOR=xfce)
+        FLAVOR="xfce"
+        ;;
     *)
-        echo "==> ERROR: First argument must be 'FLAVOR=lxde' or 'FLAVOR=mate' (got '${FLAVOR_ARG}')." >&2
+        echo "==> ERROR: First argument must be 'FLAVOR=lxde', 'FLAVOR=mate', or 'FLAVOR=xfce' (got '${FLAVOR_ARG}')." >&2
         usage
         exit 1
         ;;
@@ -153,6 +156,24 @@ bootstrap_cosmetic() {
                 gsettings set org.mate.background picture-filename '/usr/share/einar2/wallpaper.jpg' || true
                 gsettings set org.mate.background picture-options 'scaled' || true
             fi
+            sleep 2
+            ;;
+        xfce)
+            echo "  -> Changing wallpaper and desktop icons (XFCE/xfconf-query)..."
+            WALLPAPER_PATH="/usr/share/einar2/wallpaper.jpg"
+
+            for mon in $(xrandr --listmonitors 2>/dev/null | awk 'NR>1 {print $NF}'); do
+                xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor${mon}/workspace0/last-image" -n -t string -s "${WALLPAPER_PATH}"
+                xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor${mon}/workspace0/image-style" -n -t int -s 4
+            done
+
+            xfconf-query -c xfce4-desktop -p '/desktop-icons/file-icons/show-home' -n -t bool -s false
+            xfconf-query -c xfce4-desktop -p '/desktop-icons/file-icons/show-filesystem' -n -t bool -s false
+
+            sleep 1
+            echo "  -> Arranging desktop icons..."
+            xfdesktop --arrange
+
             sleep 2
             ;;
     esac
