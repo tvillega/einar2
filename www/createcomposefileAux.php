@@ -80,6 +80,42 @@ enum KnownServiceTypes: String {
   case ServerType   = "serverType";
 }
 
+function resolveServiceArchetypeString(string $serviceTypeName, array $settingsData): ?string {
+  $candidates = [
+    [
+      'kind' => 'ini',
+      'path' => __DIR__ . '/config/machines/' . $serviceTypeName . '.ini',
+    ],
+    [
+      'kind' => 'ini',
+      'path' => __DIR__ . '/machines/' . $serviceTypeName . '.ini',
+    ],
+    [
+      'kind' => 'yml',
+      'path' => __DIR__ . '/config/archetypes/service-' . $serviceTypeName . '.yml',
+    ],
+    [
+      'kind' => 'yml',
+      'path' => __DIR__ . '/archetypes/service-' . $serviceTypeName . '.yml',
+    ],
+  ];
+
+  foreach ($candidates as $candidate) {
+    if (!is_file($candidate['path'])) {
+      continue;
+    }
+
+    if ($candidate['kind'] === 'ini') {
+      $metaArchetype = stripComments(file_get_contents(__DIR__ . '/archetypes/service-custom.yml'));
+      return generateArchetypeFromIni($metaArchetype, $settingsData, $candidate['path'], $serviceTypeName);
+    }
+
+    return stripComments(file_get_contents($candidate['path']));
+  }
+
+  return null;
+}
+
 function serviceBlockAppender(
   array  $networks,
   array  $services,
@@ -91,21 +127,14 @@ function serviceBlockAppender(
     $serviceTypeName = str_replace("Type", "", $serviceType);
     $knownType = KnownServiceTypes::tryFrom($serviceType);
 
-    if (isset($knownType)) {
-      $filePath = __DIR__ . "/archetypes/service-" . $serviceTypeName . ".yml";
-      if (!file_exists($filePath)) continue;
-      $archetypeString = stripComments(file_get_contents($filePath));
-    } else {
-      $iniPath = __DIR__ . '/config/machines/' . $serviceTypeName . '.ini';
-      if (!file_exists($iniPath)) continue;
-
-      $metaArchetype = stripComments(file_get_contents(__DIR__ . "/archetypes/service-custom.yml"));
-      $archetypeString = generateArchetypeFromIni($metaArchetype, $settingsData, $iniPath, $serviceTypeName);
+    $archetypeString = resolveServiceArchetypeString($serviceTypeName, $settingsData);
+    if ($archetypeString === null) {
+      continue;
     }
 
     $port = 8080;
     foreach ($serviceData as $serviceTypeItem) {
-      $currentPort = ($serviceType === "serverType") ? $port++ : -1;
+      $currentPort = ($knownType === KnownServiceTypes::ServerType) ? $port++ : -1;
 
       appendService(
         $networks,

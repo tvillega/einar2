@@ -76,15 +76,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
 
     <?php
-      // Default archetypes + user-defined
-      $paths = getServiceArchetypePaths();
-      unset($paths['custom']);
-      $machines = array_keys($paths);
+    $archetypePaths = getServiceArchetypePaths();
+    unset($archetypePaths['custom']);
+    $iniPaths = getServiceIniPaths();
+    $paths = array_merge($archetypePaths, $iniPaths);
 
-      // Default machines + user-defined
-      $paths = getServiceIniPaths();
-      unset($paths['custom']);
-      $machines = array_keys($paths);
+    $machines = array_keys($paths);
 
     ?>
 
