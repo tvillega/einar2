@@ -21,7 +21,6 @@ RUN mkdir -pv /var/lib/php/sessions /etc/quagga
 
 COPY www/               /einar2/
 COPY docs/              /einar2/docs/
-COPY share/archetypes/  /einar2/archetypes/
 COPY share/entrypoints/ /einar2/entrypoints/
 COPY share/server/      /einar2/server/
 COPY share/webui/       /einar2/
