@@ -7,16 +7,18 @@ if [ "$#" -eq 1 ]; then
     IFS="$old_ifs"
 fi
 
-# settings overrides
-[ -f /etc/einar2/einard.conf ] && . /etc/einar2/einard.conf
-[ -f /usr/local/etc/einar2/einard.conf ] && . /usr/local/etc/einar2/einard.conf
-[ -f ~/.einard.conf ] && . ~/.einard.conf
+PKG_BIN_DIR=$( cd "$(dirname "$0")" ; pwd -P )
+PKG_ROOT_DIR=$( cd "$PKG_BIN_DIR/.." ; pwd -P )
+
+PKG_LIB_DIR="${PKG_ROOT_DIR}/libexec"
+PKG_SHARE_DIR="${PKG_ROOT_DIR}/share"
+PKG_ETC_DIR="${PKG_ROOT_DIR}/etc"
 
 # systemd unit does not set $HOME
 HOME="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
-
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-[ -f "$XDG_CONFIG_HOME/einar2/einard.conf" ] && . "$XDG_CONFIG_HOME/einar2/einard.conf"
+
+[ -r "${PKG_ETC_DIR}/einard.conf" ] && . "${PKG_ETC_DIR}/einard.conf"
 
 mode="halt-on-error"
 
@@ -70,4 +72,14 @@ case "$mode" in
         ;;
 esac
 
-$TERM -e "$cmd" &
+case "$TERM" in
+    xfce4-terminal)
+        "$TERM" -x sh -c "$cmd" &
+        ;;
+    gnome-terminal)
+        "$TERM" -- sh -c "$cmd" &
+        ;;
+    *)
+        "$TERM" -e "$cmd" &
+        ;;
+esac

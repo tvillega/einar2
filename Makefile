@@ -91,7 +91,7 @@ install:
 	install -m 644 share/applications/einar2-docs.desktop            $(DESTDIR)/$(datarootdir)/applications/einar2-docs.desktop
 
 	# Patch paths on executables
-	for bin in $(pkgname) einard ework; do \
+	for bin in $(pkgname) einard ework eterm; do \
 		sed -i 's|/libexec|/lib/$(pkgname)|g' $(DESTDIR)$(bindir)/$$bin; \
 		sed -i 's|/share|/share/$(pkgname)|g' $(DESTDIR)$(bindir)/$$bin; \
 		sed -i '/PKG_ETC_DIR=/s|/etc|/$(etc_patch_rel)|g' $(DESTDIR)$(bindir)/$$bin; \
