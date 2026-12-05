@@ -4,11 +4,17 @@ set -eu
 IFS='
 	'
 
+PKG_BIN_DIR=$( cd "$(dirname "$0")" ; pwd -P )
+PKG_ROOT_DIR=$( cd "$PKG_BIN_DIR/.." ; pwd -P )
+
+PKG_LIB_DIR="${PKG_ROOT_DIR}/libexec"
+PKG_SHARE_DIR="${PKG_ROOT_DIR}/share"
+PKG_ETC_DIR="${PKG_ROOT_DIR}/etc"
+
 # systemd unit does not set $HOME
 HOME="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-[ -r /etc/einar2/einar2.conf ] && . /etc/einar2/einar2.conf
 [ -r "${PKG_ETC_DIR}/einard.conf" ] && . "${PKG_ETC_DIR}/einard.conf"
 
 launch() {

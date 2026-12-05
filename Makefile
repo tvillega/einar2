@@ -6,10 +6,20 @@ sbindir          = $(exec_prefix)/sbin
 libdir           = $(exec_prefix)/lib/$(pkgname)
 datarootdir      = $(prefix)/share
 datadir          = $(datarootdir)/$(pkgname)
-sysconfdir       = /etc/$(pkgname)
 localstatedir    = /var
 runstatedir      = $(localstatedir)/run
 docdir           = $(datarootdir)/doc/$(pkgname)
+
+ifeq ($(prefix),/usr)
+  sysconfdir    ?= /etc/$(pkgname)
+  etc_patch_rel  = ../../etc/$(pkgname)
+else ifeq ($(prefix),/)
+  sysconfdir    ?= /etc/$(pkgname)
+  etc_patch_rel  = ../etc/$(pkgname)
+else
+  sysconfdir    ?= $(prefix)/etc/$(pkgname)
+  etc_patch_rel  = ../etc/$(pkgname)
+endif
 
 systemdsysdir    = $(prefix)/lib/systemd/system
 dockerovrdir     = /etc/systemd/system/docker.service.d
@@ -81,11 +91,11 @@ install:
 	install -m 644 share/applications/einar2-docs.desktop            $(DESTDIR)/$(datarootdir)/applications/einar2-docs.desktop
 
 	# Patch paths on executables
-	sed -i 's|/libexec|/lib/$(pkgname)|g' $(DESTDIR)$(bindir)/$(pkgname)
-	sed -i 's|/share|/share/$(pkgname)|g' $(DESTDIR)$(bindir)/$(pkgname)
-	sed -i 's|/config|/../etc/$(pkgname)|g'  $(DESTDIR)$(bindir)/$(pkgname)
-	sed -i 's|/share|/share/$(pkgname)|g' $(DESTDIR)$(bindir)/einard
-	sed -i 's|/share|/share/$(pkgname)|g' $(DESTDIR)$(bindir)/ework
+	for bin in $(pkgname) einard ework; do \
+		sed -i 's|/libexec|/lib/$(pkgname)|g' $(DESTDIR)$(bindir)/$$bin; \
+		sed -i 's|/share|/share/$(pkgname)|g' $(DESTDIR)$(bindir)/$$bin; \
+		sed -i 's|/etc|/$(etc_patch_rel)|g' $(DESTDIR)$(bindir)/$$bin; \
+	done
 
 	# Package manifest for better uninstallation
 	find $(DESTDIR) -mindepth 1 | sed 's|^$(DESTDIR)||' | sort > $(DESTDIR)$(datadir)/files.list
