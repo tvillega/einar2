@@ -142,25 +142,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
 
     <?php if ($formSubmitted): ?>
-    <div>
     <hr>
     <p>Files have been saved on directory <?php echo $labPath; ?></p>
-    <div style="width: 100%; display: table;">
-        <div style="display: table-row">
-            <div style="width: 500px; display: table-cell;">
-                <h4>docker-compose.yml</h4>
+
+    <h4>docker-compose.yml</h4>
 <pre>
 <?php echo file_get_contents($outputComposeServicesFile); ?>
 </pre>
-            </div>
-            <div style="display: table-cell;">
-                <h4>docker-compose-networks.yml</h4>
+
+    <h4>docker-compose-networks.yml</h4>
 <pre>
 <?php echo file_get_contents($outputComposeNetworksFile); ?>
 </pre>
-            </div>
-        </div>
-    </div>
     <?php endif; ?>
 
 
