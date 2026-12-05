@@ -40,6 +40,22 @@ fun_sync_archetypes() {
 
 }
 
+fun_sync_machines() {
+
+  local s="$1" ; shift
+  local mchndir="${PKG_WWW_DIR}/machines"
+
+  if [[ $s -lt 0 ]] ; then
+    rm -rfv "$mchndir"
+  else
+    if [[ ! -d "$mchndir" ]] ; then
+      mkdir -v "$mchndir"
+    fi
+    cp -rv --remove-destination "$PKG_SHARE_DIR"/machines/*  "${mchndir}/"
+  fi
+
+}
+
 fun_sync_docs_index() {
 
   local s="$1" ; shift
@@ -107,28 +123,14 @@ fun_sync_defaults() {
 
 }
 
-fun_sync_config() {
-
-  local s="$1" ; shift
-
-  [[ -d "$PKG_WWW_DIR"/config ]] && rm -v "$PKG_WWW_DIR"/config
-
-  if [[ $s -lt 0 ]] ; then
-    :
-  else
-    ln -sfv "$PKG_CFG_DIR" "$PKG_WWW_DIR"/config
-  fi
-
-}
-
 fun_sync_all() {
 
   local s="$1" ; shift
 
   fun_sync_archetypes $s
+  fun_sync_machines   $s
   fun_sync_docs       $s
   fun_sync_defaults   $s
-  fun_sync_config     $s
 
 }
 

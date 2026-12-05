@@ -117,9 +117,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .submit-container {
             padding-top: 15px;
         }
+        .nav-links {
+            margin-top: 15px;
+        }
         .output-container {
             padding: 10px;
             text-align: left;
+        }
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
         }
     </style>
 </head>
@@ -128,41 +135,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Send POST with form data to myself (executes the code at the top)  -->
     <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]) . "?laboratory=" . $_GET['laboratory']; ?>" method="post">
 
-    <h1>Docker Compose</h1>
+        <h1>Docker Compose</h1>
 
-    <h2>Generate docker compose file</h2>
-        <div style="padding-top: 15px;">
+        <h2>Generate docker compose file</h2>
+
+        <div class="submit-container">
             <button type="submit">Submit</button>
         </div>
 
-        <div style="margin-top: 15px;">
+        <div class="nav-links">
             <a href="/setupservices.php<?php echo "?laboratory=" . $_GET['laboratory']; ?>">Previous (Edit Services)</a>
             <a href="/index.php"> | Home</a>
             <a href="/startlab.php"> | Go to lab manager</a>
         </div>
 
-    <?php if ($formSubmitted): ?>
-    <div>
-    <hr>
-    <p>Files have been saved on directory <?php echo $labPath; ?></p>
-    <div style="width: 100%; display: table;">
-        <div style="display: table-row">
-            <div style="width: 500px; display: table-cell;">
-                <h4>docker-compose.yml</h4>
-<pre>
-<?php echo file_get_contents($outputComposeServicesFile); ?>
-</pre>
-            </div>
-            <div style="display: table-cell;">
-                <h4>docker-compose-networks.yml</h4>
-<pre>
-<?php echo file_get_contents($outputComposeNetworksFile); ?>
-</pre>
-            </div>
-        </div>
-    </div>
-    <?php endif; ?>
+        <?php if ($formSubmitted): ?>
+            <hr>
+            <p>Files have been saved on directory <?php echo $labPath; ?></p>
 
+            <h4>docker-compose.yml</h4>
+<pre>
+<?php echo htmlspecialchars(trim(file_get_contents($outputComposeServicesFile))); ?>
+</pre>
+            <h4>docker-compose-networks.yml</h4>
+<pre>
+<?php echo htmlspecialchars(trim(file_get_contents($outputComposeNetworksFile))); ?>
+</pre>
+        <?php endif; ?>
+
+    </form>
 
 </body>
 </html>

@@ -1,33 +1,64 @@
 <?php
 
-function getServiceArchetypePaths() {
-  $dirs = [];
-  foreach (glob('archetypes/service-*.yml') as $archetype) {
-    if ($archetype == '.' || $archetype == '..') continue;
-    $machine = str_replace("archetypes/service-", "", $archetype);
-    $machine = str_replace(".yml", "", $machine);
-    $dirs[$machine] = $archetype;
+function getFilesByPattern(string $pattern): array {
+  $files = glob($pattern);
+
+  if ($files === false) {
+    return [];
   }
-  return $dirs;
+
+  return array_values(array_filter(
+    $files,
+    static fn(string $path): bool => is_file($path)
+  ));
 }
 
-function getServiceArchetypeStrings(array $dirs) {
-  $vars = [];
-  foreach ($dirs as $machine => $dir) {
-    $vars[$machine] = stripComments(file_get_contents($dirs[$machine]));
+function getPathsForBase(string $basePath,
+                         string $filePattern,
+                         string $prefix,
+                         string $suffix
+                         ): array {
+  $normalizedBase = rtrim($basePath, '/');
+  $fullPrefix = $normalizedBase . '/' . $prefix;
+  $paths = [];
+
+  $pattern = $normalizedBase . '/' . ltrim($filePattern, '/');
+  foreach (getFilesByPattern($pattern) as $filePath) {
+    $machine = substr(
+      $filePath,
+      strlen($fullPrefix),
+      -strlen($suffix)
+    );
+    $paths[$machine] = $filePath;
   }
-  return $vars;
+
+  return $paths;
+}
+
+function getServiceArchetypePaths() {
+  $paths = getPathsForBase('archetypes', 'service-*.yml', 'service-', '.yml');
+
+  if (is_dir('config/archetypes')) {
+    $paths = array_merge(
+      $paths,
+      getPathsForBase('config/archetypes', 'service-*.yml', 'service-', '.yml')
+    );
+  }
+
+  return $paths;
 }
 
 function getServiceIniPaths() {
-  $dirs = [];
-  foreach (glob('config/machines/*.ini') as $ini) {
-    if ($ini == '.' || $ini == '..') continue;
-    $machine = str_replace("archetypes/service-", "", $ini);
-    $machine = str_replace(".yml", "", $machine);
-    $dirs[$machine] = $ini;
+  $paths = getPathsForBase('machines', '*.ini', '', '.ini');
+
+  if (is_dir('config/machines')) {
+    $paths = array_merge(
+      $paths,
+      getPathsForBase('config/machines', '*.ini', '', '.ini')
+    );
   }
-  return $dirs;
+
+  return $paths;
 }
 
 function stripComments(string $template) {
@@ -49,6 +80,42 @@ enum KnownServiceTypes: String {
   case ServerType   = "serverType";
 }
 
+function resolveServiceArchetypeString(string $serviceTypeName, array $settingsData): ?string {
+  $candidates = [
+    [
+      'kind' => 'ini',
+      'path' => __DIR__ . '/config/machines/' . $serviceTypeName . '.ini',
+    ],
+    [
+      'kind' => 'ini',
+      'path' => __DIR__ . '/machines/' . $serviceTypeName . '.ini',
+    ],
+    [
+      'kind' => 'yml',
+      'path' => __DIR__ . '/config/archetypes/service-' . $serviceTypeName . '.yml',
+    ],
+    [
+      'kind' => 'yml',
+      'path' => __DIR__ . '/archetypes/service-' . $serviceTypeName . '.yml',
+    ],
+  ];
+
+  foreach ($candidates as $candidate) {
+    if (!is_file($candidate['path'])) {
+      continue;
+    }
+
+    if ($candidate['kind'] === 'ini') {
+      $metaArchetype = stripComments(file_get_contents(__DIR__ . '/archetypes/service-custom.yml'));
+      return generateArchetypeFromIni($metaArchetype, $settingsData, $candidate['path'], $serviceTypeName);
+    }
+
+    return stripComments(file_get_contents($candidate['path']));
+  }
+
+  return null;
+}
+
 function serviceBlockAppender(
   array  $networks,
   array  $services,
@@ -60,21 +127,14 @@ function serviceBlockAppender(
     $serviceTypeName = str_replace("Type", "", $serviceType);
     $knownType = KnownServiceTypes::tryFrom($serviceType);
 
-    if (isset($knownType)) {
-      $filePath = __DIR__ . "/archetypes/service-" . $serviceTypeName . ".yml";
-      if (!file_exists($filePath)) continue;
-      $archetypeString = stripComments(file_get_contents($filePath));
-    } else {
-      $iniPath = __DIR__ . '/config/machines/' . $serviceTypeName . '.ini';
-      if (!file_exists($iniPath)) continue;
-
-      $metaArchetype = stripComments(file_get_contents(__DIR__ . "/archetypes/service-custom.yml"));
-      $archetypeString = generateArchetypeFromIni($metaArchetype, $settingsData, $iniPath, $serviceTypeName);
+    $archetypeString = resolveServiceArchetypeString($serviceTypeName, $settingsData);
+    if ($archetypeString === null) {
+      continue;
     }
 
     $port = 8080;
     foreach ($serviceData as $serviceTypeItem) {
-      $currentPort = ($serviceType === "serverType") ? $port++ : -1;
+      $currentPort = ($knownType === KnownServiceTypes::ServerType) ? $port++ : -1;
 
       appendService(
         $networks,
