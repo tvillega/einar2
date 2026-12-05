@@ -170,6 +170,10 @@ bootstrap_cosmetic() {
             xfconf-query -c xfce4-desktop -p '/desktop-icons/file-icons/show-home' -n -t bool -s false
             xfconf-query -c xfce4-desktop -p '/desktop-icons/file-icons/show-filesystem' -n -t bool -s false
 
+            sleep 1
+            echo "  -> Arranging desktop icons..."
+            xfdesktop --arrange
+
             sleep 2
             ;;
     esac
