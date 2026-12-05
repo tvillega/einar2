@@ -1,33 +1,64 @@
 <?php
 
-function getServiceArchetypePaths() {
-  $dirs = [];
-  foreach (glob('archetypes/service-*.yml') as $archetype) {
-    if ($archetype == '.' || $archetype == '..') continue;
-    $machine = str_replace("archetypes/service-", "", $archetype);
-    $machine = str_replace(".yml", "", $machine);
-    $dirs[$machine] = $archetype;
+function getFilesByPattern(string $pattern): array {
+  $files = glob($pattern);
+
+  if ($files === false) {
+    return [];
   }
-  return $dirs;
+
+  return array_values(array_filter(
+    $files,
+    static fn(string $path): bool => is_file($path)
+  ));
 }
 
-function getServiceArchetypeStrings(array $dirs) {
-  $vars = [];
-  foreach ($dirs as $machine => $dir) {
-    $vars[$machine] = stripComments(file_get_contents($dirs[$machine]));
+function getPathsForBase(string $basePath,
+                         string $filePattern,
+                         string $prefix,
+                         string $suffix
+                         ): array {
+  $normalizedBase = rtrim($basePath, '/');
+  $fullPrefix = $normalizedBase . '/' . $prefix;
+  $paths = [];
+
+  $pattern = $normalizedBase . '/' . ltrim($filePattern, '/');
+  foreach (getFilesByPattern($pattern) as $filePath) {
+    $machine = substr(
+      $filePath,
+      strlen($fullPrefix),
+      -strlen($suffix)
+    );
+    $paths[$machine] = $filePath;
   }
-  return $vars;
+
+  return $paths;
+}
+
+function getServiceArchetypePaths() {
+  $paths = getPathsForBase('archetypes', 'service-*.yml', 'service-', '.yml');
+
+  if (is_dir('config/archetypes')) {
+    $paths = array_merge(
+      $paths,
+      getPathsForBase('config/archetypes', 'service-*.yml', 'service-', '.yml')
+    );
+  }
+
+  return $paths;
 }
 
 function getServiceIniPaths() {
-  $dirs = [];
-  foreach (glob('config/machines/*.ini') as $ini) {
-    if ($ini == '.' || $ini == '..') continue;
-    $machine = str_replace("archetypes/service-", "", $ini);
-    $machine = str_replace(".yml", "", $machine);
-    $dirs[$machine] = $ini;
+  $paths = getPathsForBase('machines', '*.ini', '', '.ini');
+
+  if (is_dir('config/machines')) {
+    $paths = array_merge(
+      $paths,
+      getPathsForBase('config/machines', '*.ini', '', '.ini')
+    );
   }
-  return $dirs;
+
+  return $paths;
 }
 
 function stripComments(string $template) {
