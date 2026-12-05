@@ -42,7 +42,7 @@ stage2-install-xorg:
 	{ \
 		printf "export DEBIAN_FRONTEND=noninteractive\n"; \
 		printf "export PATH=\"/usr/sbin:/usr/bin:/sbin:/bin\"\n"; \
-		printf "apt update && apt install -y xserver-xorg xinit firefox\n"; \
+		printf "apt update && apt install -y xserver-xorg xinit at-spi2-core firefox\n"; \
 	} | arch-chroot dist/mnt bash -s; \
 	echo "==> Xorg, xinit, and firefox installed successfully."
 
