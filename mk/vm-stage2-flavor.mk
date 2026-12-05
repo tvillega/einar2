@@ -78,6 +78,6 @@ stage2-install-xfce:
 	{ \
 		printf "export DEBIAN_FRONTEND=noninteractive\n"; \
 		printf "export PATH=\"/usr/sbin:/usr/bin:/sbin:/bin\"\n"; \
-		printf "apt install -y xfce4-session xfwm4 xfdesktop4 xfce4-panel xfce4-settings xfconf thunar xfce4-terminal lightdm lightdm-gtk-greeter\n"; \
+		printf "apt install -y xfce4-session xfwm4 xfdesktop4 xfce4-panel xfce4-settings xfconf thunar xfce4-terminal mousepad lightdm lightdm-gtk-greeter\n"; \
 	} | arch-chroot dist/mnt bash -s; \
 	echo "==> XFCE desktop environment installed successfully."
