@@ -4,6 +4,36 @@ set -eu
 IFS='
 	'
 
+LOCAL="/root/Desktop"
+UPSTREAM="http://10.0.2.2:8000"
+SKIP_FETCH=0
+
+usage() {
+    cat >&2 <<'EOF'
+Usage: bootstrap [-L|-U] FLAVOR=<lxde|mate>
+
+Options:
+  -L    Local: re-install tarballs already present on /root/Desktop
+  -U    Upstream: download tarballs from GitHub Releases to /root/Desktop, then install
+
+Examples:
+  bootstrap FLAVOR=lxde
+  bootstrap -L FLAVOR=lxde
+EOF
+}
+
+if [ "${1:-}" = "-L" ]; then
+    SKIP_FETCH=1
+    shift
+elif [ "${1:-}" = "-U" ]; then
+    UPSTREAM="https://github.com/tvillega/einar2/releases/latest/download"
+    shift
+elif [ "${1:-}" != "" ] && [ "${1#FLAVOR=}" = "${1}" ]; then
+    echo "==> ERROR: Unknown option or invalid command ${1}." >&2
+    usage
+    exit 1
+fi
+
 FLAVOR_ARG="${1:-}"
 case "$FLAVOR_ARG" in
     FLAVOR=lxde)
@@ -14,12 +44,10 @@ case "$FLAVOR_ARG" in
         ;;
     *)
         echo "==> ERROR: First argument must be 'FLAVOR=lxde' or 'FLAVOR=mate' (got '${FLAVOR_ARG}')." >&2
+        usage
         exit 1
         ;;
 esac
-
-LOCAL="/root/Desktop"
-UPSTREAM="http://10.0.2.2:8000"
 
 UTILS_TARBALL="einar2-utils.tar.gz"
 IMAGE_TARBALL="einar2-image.tar.gz"
@@ -27,26 +55,34 @@ IMAGE_TARBALL="einar2-image.tar.gz"
 UPSTREAM_UTILS_URL="${UPSTREAM}/${UTILS_TARBALL}"
 UPSTREAM_IMAGE_URL="${UPSTREAM}/${IMAGE_TARBALL}"
 
-bootstrap_utils() {
-    echo "==> Installing einar2-utils..."
-    mkdir -p "${LOCAL}"
+bootstrap_utils_download() {
     echo "  -> Fetching tarball from upstream..."
     if ! curl -fsSL "${UPSTREAM_UTILS_URL}" --output "${LOCAL}/${UTILS_TARBALL}"; then
         echo "==> ERROR: Failed to fetch ${UTILS_TARBALL}. Did you setup the server?" >&2
         exit 1
     fi
+}
+
+bootstrap_utils() {
+    echo "==> Installing einar2-utils..."
+    mkdir -p "${LOCAL}"
+    [ "$SKIP_FETCH" -eq 1 ] || bootstrap_utils_download
     echo "  -> Installing utilities on system..."
     tar -xzf "${LOCAL}/${UTILS_TARBALL}" -C /
 }
 
-bootstrap_image() {
-    echo "==> Installing einar2 image..."
-    mkdir -p "${LOCAL}"
+bootstrap_image_download() {
     echo "  -> Fetching tarball from upstream..."
     if ! curl -fsSL "${UPSTREAM_IMAGE_URL}" --output "${LOCAL}/${IMAGE_TARBALL}"; then
         echo "==> ERROR: Failed to fetch ${IMAGE_TARBALL}. Did you setup the server?" >&2
         exit 1
     fi
+}
+
+bootstrap_image() {
+    echo "==> Installing einar2 image..."
+    mkdir -p "${LOCAL}"
+    [ "$SKIP_FETCH" -eq 1 ] || bootstrap_image_download
     echo "  -> Installing image on system..."
     docker load < "${LOCAL}/${IMAGE_TARBALL}"
 }
