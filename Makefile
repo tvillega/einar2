@@ -70,8 +70,11 @@ install:
 	install -m 644 etc/webui.json         $(DESTDIR)$(sysconfdir)/webui.json
 
 	install -m 644 share/icons/hicolor/128x128/apps/$(pkgname).png $(DESTDIR)$(icondir)/128x128/apps/$(pkgname).png
+	install -m 644 share/icons/hicolor/128x128/apps/einar.png      $(DESTDIR)$(icondir)/128x128/apps/einar.png
 	install -m 644 share/icons/hicolor/256x256/apps/$(pkgname).png $(DESTDIR)$(icondir)/256x256/apps/$(pkgname).png
+	install -m 644 share/icons/hicolor/256x256/apps/einar.png      $(DESTDIR)$(icondir)/256x256/apps/einar.png
 	install -m 644 share/icons/hicolor/512x512/apps/$(pkgname).png $(DESTDIR)$(icondir)/512x512/apps/$(pkgname).png
+	install -m 644 share/icons/hicolor/512x512/apps/einar.png      $(DESTDIR)$(icondir)/512x512/apps/einar.png
 
 	install -m 644 share/archetypes/*     $(DESTDIR)$(datadir)/archetypes/
 	install -m 644 share/compose.yml      $(DESTDIR)$(datadir)/
@@ -96,6 +99,7 @@ install:
 
 	install -m 644 share/applications/einar2-webui.desktop           $(DESTDIR)$(datarootdir)/applications/einar2-webui.desktop
 	install -m 644 share/applications/einar2-docs.desktop            $(DESTDIR)$(datarootdir)/applications/einar2-docs.desktop
+	install -m 644 share/applications/einar-website.desktop          $(DESTDIR)$(datarootdir)/applications/einar-website.desktop
 
 	# Patch paths on executables
 	for bin in $(pkgname) einard ework eterm; do \
@@ -116,8 +120,11 @@ uninstall:
 	rm -f $(DESTDIR)$(bindir)/ework
 
 	rm -f $(DESTDIR)$(icondir)/128x128/apps/$(pkgname).png
+	rm -f $(DESTDIR)$(icondir)/128x128/apps/einar.png
 	rm -f $(DESTDIR)$(icondir)/256x256/apps/$(pkgname).png
+	rm -f $(DESTDIR)$(icondir)/256x256/apps/einar.png
 	rm -f $(DESTDIR)$(icondir)/512x512/apps/$(pkgname).png
+	rm -f $(DESTDIR)$(icondir)/512x512/apps/einar.png
 
 	rm -f $(DESTDIR)$(dockerovrdir)/override.conf
 	rm -f $(DESTDIR)/etc/profile.d/einar2-utils.sh
@@ -128,6 +135,7 @@ uninstall:
 	rm -f $(DESTDIR)/etc/xdg/autostart/poke-docker.desktop
 	rm -f $(DESTDIR)/usr/share/applications/einar2-webui.desktop
 	rm -f $(DESTDIR)/usr/share/applications/einar2-docs.desktop
+	rm -f $(DESTDIR)/usr/share/applications/einar-website.desktop
 
 	rm -rf $(DESTDIR)$(libdir)
 	rm -rf $(DESTDIR)$(datadir)

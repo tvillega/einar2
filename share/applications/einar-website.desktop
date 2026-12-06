@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Einar Website
+Comment=Archive of Einar's website for the books
+Exec=sh -c "echo launch einar1 | socat - UNIX-CONNECT:/var/run/einar2.sock"
+Icon=einar
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

@@ -60,6 +60,11 @@ parser_launch() {
             launch "$NOTES" "$@"
             reply "DONE"
             ;;
+        einar1)
+            log "einar1: launching on display"
+            launch "$BROWSER" "http://localhost:80/docs/einar/index.html"
+            reply "DONE"
+            ;;
         webui)
             log "webui: launching on display"
             launch "$BROWSER" "http://localhost:80"
