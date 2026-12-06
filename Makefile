@@ -6,6 +6,7 @@ sbindir          = $(exec_prefix)/sbin
 libdir           = $(exec_prefix)/lib/$(pkgname)
 datarootdir      = $(prefix)/share
 datadir          = $(datarootdir)/$(pkgname)
+icondir          = $(datarootdir)/icons/hicolor
 localstatedir    = /var
 runstatedir      = $(localstatedir)/run
 docdir           = $(datarootdir)/doc/$(pkgname)
@@ -38,7 +39,7 @@ install:
 	install -d $(DESTDIR)$(libdir)
 	install -d $(DESTDIR)$(datadir)
 	install -d $(DESTDIR)$(docdir)
-	install -d $(DESTDIR)/$(datarootdir)
+	install -d $(DESTDIR)$(datarootdir)
 	install -d $(DESTDIR)$(sysconfdir)
 
 	install -d $(DESTDIR)$(systemdsysdir)
@@ -49,7 +50,10 @@ install:
 	install -d $(DESTDIR)/etc/lightdm/lightdm.conf.d
 	install -d $(DESTDIR)/etc/pam.d
 
-	install -d $(DESTDIR)/$(datarootdir)/applications
+	install -d $(DESTDIR)$(datarootdir)/applications
+	install -d $(DESTDIR)$(icondir)/128x128/apps
+	install -d $(DESTDIR)$(icondir)/256x256/apps
+	install -d $(DESTDIR)$(icondir)/512x512/apps
 	install -d $(DESTDIR)$(datadir)/archetypes
 	install -d $(DESTDIR)$(datadir)/hooks
 	install -d $(DESTDIR)$(datadir)/machines
@@ -65,7 +69,10 @@ install:
 	install -m 644 etc/einard.conf        $(DESTDIR)$(sysconfdir)/einard.conf
 	install -m 644 etc/webui.json         $(DESTDIR)$(sysconfdir)/webui.json
 
-	install -m 644 share/applications/*   $(DESTDIR)
+	install -m 644 share/icons/hicolor/128x128/apps/$(pkgname).png $(DESTDIR)$(icondir)/128x128/apps/$(pkgname).png
+	install -m 644 share/icons/hicolor/256x256/apps/$(pkgname).png $(DESTDIR)$(icondir)/256x256/apps/$(pkgname).png
+	install -m 644 share/icons/hicolor/512x512/apps/$(pkgname).png $(DESTDIR)$(icondir)/512x512/apps/$(pkgname).png
+
 	install -m 644 share/archetypes/*     $(DESTDIR)$(datadir)/archetypes/
 	install -m 644 share/compose.yml      $(DESTDIR)$(datadir)/
 	install -m 755 share/hooks/*          $(DESTDIR)$(datadir)/hooks/
@@ -87,8 +94,8 @@ install:
 	install -m 644 etc/xdg/autostart/einar2-webui.desktop            $(DESTDIR)/etc/xdg/autostart/einar2-webui.desktop
 	install -m 644 etc/xdg/autostart/poke-docker.desktop             $(DESTDIR)/etc/xdg/autostart/poke-docker.desktop
 
-	install -m 644 share/applications/einar2-webui.desktop           $(DESTDIR)/$(datarootdir)/applications/einar2-webui.desktop
-	install -m 644 share/applications/einar2-docs.desktop            $(DESTDIR)/$(datarootdir)/applications/einar2-docs.desktop
+	install -m 644 share/applications/einar2-webui.desktop           $(DESTDIR)$(datarootdir)/applications/einar2-webui.desktop
+	install -m 644 share/applications/einar2-docs.desktop            $(DESTDIR)$(datarootdir)/applications/einar2-docs.desktop
 
 	# Patch paths on executables
 	for bin in $(pkgname) einard ework eterm; do \
@@ -107,6 +114,10 @@ uninstall:
 	rm -f $(DESTDIR)$(bindir)/einard
 	rm -f $(DESTDIR)$(bindir)/eterm
 	rm -f $(DESTDIR)$(bindir)/ework
+
+	rm -f $(DESTDIR)$(icondir)/128x128/apps/$(pkgname).png
+	rm -f $(DESTDIR)$(icondir)/256x256/apps/$(pkgname).png
+	rm -f $(DESTDIR)$(icondir)/512x512/apps/$(pkgname).png
 
 	rm -f $(DESTDIR)$(dockerovrdir)/override.conf
 	rm -f $(DESTDIR)/etc/profile.d/einar2-utils.sh
