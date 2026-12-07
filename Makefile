@@ -108,13 +108,13 @@ install:
 		sed -i '/PKG_ETC_DIR=/s|/etc|/$(etc_patch_rel)|g' $(DESTDIR)$(bindir)/$$bin; \
 	done
 
+# Package notes (yes, no indent here)
+ifneq ($(wildcard notes),)
+		install -m 644 notes $(DESTDIR)$(datadir)/notes
+endif
+
 	# Package manifest for better uninstallation
 	find $(DESTDIR) -mindepth 1 | sed 's|^$(DESTDIR)||' | sort > $(DESTDIR)$(datadir)/files.list
-
-	# Package notes
-	ifneq ($(wildcard notes),)
-		install -m 644 notes $(DESTDIR)$(datadir)/notes
-	endif
 
 uninstall:
 	@echo "Uninstalling from $(DESTDIR)$(prefix)..."
