@@ -114,6 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $nameTagInputAttrValue        = ($formSubmitted && isset($servicesData[$machineType][$machineID]['name']))
                                                         ? htmlspecialchars($servicesData[$machineType][$machineID]['name'])
                                                         : '';
+
                     $nameTagInputAttrName         = $machineType . "[" . $machineID . "][name]";
 
                     $ifnumberTagLabelAttrFor      = $machineID . "_ifnumber";
@@ -140,14 +141,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                   value="<?php echo $nameTagInputAttrValue; ?>"
                                   id="<?php echo $nameTagLabelAttrFor; ?>"
                                   name="<?php echo $nameTagInputAttrName; ?>"
+                                  pattern=".*\S.*"
                                   required>
                         </div>
 
                         <?php if ($formSubmitted): ?>
-
                         <div style="display: table-cell; padding: 5px; vertical-align: middle; width: 20%;">
                             <?php
-                                if (in_array($nameTagInputAttrValue,$duplicatedNames)) {
+                                if (!isset($servicesData[$machineType][$machineID]['name'])
+                                    || !is_string($servicesData[$machineType][$machineID]['name'])
+                                    || trim($servicesData[$machineType][$machineID]['name']) === '') {
+                                  echo '<strong style="color:red;">EMPTY</strong>';
+                                  $validForm = false;
+                                } else if (in_array($servicesData[$machineType][$machineID]['name'], $duplicatedNames, true)) {
                                   echo '<strong style="color:chocolate;">DUP</strong>';
                                   $validForm = false;
                                 } else {
@@ -155,7 +161,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 }
                             ?>
                         </div>
-
                         <?php endif; ?>
 
                     </div>
@@ -197,9 +202,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     echo "<a href=" . $_SERVER['PHP_SELF'] . "?laboratory=" . $_GET['laboratory'] . "&submitted" . ">(load saved configurations)" . "</a>";
                 }
             ?>
-        </div>
-        <div style="padding-top: 10px;">
-            <?php>
         </div>
     </form>
 
