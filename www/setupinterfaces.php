@@ -204,6 +204,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             ?>
         </div>
+        <div style="padding-top: 10px;"/>
     </form>
 
     <?php if ($formSubmitted): ?>
