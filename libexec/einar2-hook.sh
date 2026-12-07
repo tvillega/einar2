@@ -9,33 +9,29 @@ if [ -z "${PKG_ROOT_DIR:-}" ]; then
     exit 1
 fi
 
+run_hooks_log() {
+    phase="$1"
+    msg="$2"
+
+    [ -n "$msg" ] || return 0
+
+    if [ -t 1 ]; then
+        printf ':: %s\n' "$msg"
+    else
+        printf '%s :: %s\n' "$phase" "$msg" >&2
+    fi
+}
+
 parse_hook_field() {
     file="$1"
     section="$2"
     key="$3"
+    HOOK_AWK="${PKG_LIB_DIR}/lina-hook.awk"
 
-    awk -v target_sec="$section" -v target_key="$key" '
-        /^[[:space:]]*(#|;|$)/ { next }
-        /^\[.*\]/ {
-            sec = $0
-            sub(/^\[/, "", sec)
-            sub(/\][[:space:]]*$/, "", sec)
-            in_sec = (sec == target_sec)
-            next
-        }
-        in_sec {
-            eq = index($0, "=")
-            if (eq == 0) next
-            k = substr($0, 1, eq - 1)
-            v = substr($0, eq + 1)
-            gsub(/^[[:space:]]+|[[:space:]]+$/, "", k)
-            gsub(/^[[:space:]]+|[[:space:]]+$/, "", v)
-            if (k == target_key) {
-                print v
-                exit
-            }
-        }
-    ' "$file"
+    awk -v hook_file="$file" \
+        -v target_sec="$section" \
+        -v target_key="$key" \
+        -f "$HOOK_AWK"
 }
 
 run_hooks_in_dir() {
@@ -66,7 +62,7 @@ run_hooks_in_dir() {
         [ -n "$h_exec" ] || continue
 
         if [ -n "$h_desc" ]; then
-            echo ":: $h_desc"
+            run_hooks_log "$phase" "$h_desc"
         fi
 
         sh -c "$h_exec" _ "$@"

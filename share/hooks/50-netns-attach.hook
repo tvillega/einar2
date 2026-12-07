@@ -1,8 +1,0 @@
-[Trigger]
-Command = labs
-Subcommand = start
-
-[Action]
-Description = Attaching network namespaces...
-When = PostTransaction
-Exec = einar2 netns attach lab $1
