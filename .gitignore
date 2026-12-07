@@ -1,6 +1,7 @@
 dist/
 dist.bak/
 labs
+notes
 www/archetypes
 www/docs/**/*.md
 www/labs
