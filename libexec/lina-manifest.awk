@@ -43,11 +43,13 @@ function err(msg) {
 function report_foreign(entry,    kind, msg) {
     if (is_directory(entry)) {
         kind = "directory"
+        orphan_dirs++
     } else {
         kind = "file"
+        orphan_files++
     }
 
-    msg = sprintf("warn: foreign %s found: %s", kind, entry)
+    msg = sprintf("warn: orphan %s found: %s", kind, entry)
     err(msg)
 }
 
@@ -79,6 +81,12 @@ function print_notes(path,    line) {
     close(path)
 }
 
+function print_orphan() {
+    if (orphan_files > 0 || orphan_dirs > 0) {
+        out("\nThis update orphaned some files, please remove them from your system.")
+    }
+}
+
 function process_manifest_line(raw_line,    path) {
     path = trim_right(raw_line)
     if (path == "") {
@@ -97,6 +105,9 @@ function process_manifest_line(raw_line,    path) {
 }
 
 BEGIN {
+    orphan_files = 0
+    orphan_dirs = 0
+
     if (manifest_path == "") {
         err("err: manifest_path is required")
         exit 1
@@ -117,5 +128,6 @@ BEGIN {
     }
 
     print_notes(notes_path)
+    print_orphan()
     exit 0
 }
