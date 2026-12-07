@@ -112,7 +112,9 @@ install:
 	find $(DESTDIR) -mindepth 1 | sed 's|^$(DESTDIR)||' | sort > $(DESTDIR)$(datadir)/files.list
 
 	# Package notes
-	install -m 644 notes $(DESTDIR)$(datadir)/notes
+	ifneq ($(wildcard notes),)
+		install -m 644 notes $(DESTDIR)$(datadir)/notes
+	endif
 
 uninstall:
 	@echo "Uninstalling from $(DESTDIR)$(prefix)..."
