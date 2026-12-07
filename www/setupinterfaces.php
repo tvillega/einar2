@@ -114,7 +114,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $nameTagInputAttrValue        = ($formSubmitted && isset($servicesData[$machineType][$machineID]['name']))
                                                         ? htmlspecialchars($servicesData[$machineType][$machineID]['name'])
                                                         : '';
-
                     $nameTagInputAttrName         = $machineType . "[" . $machineID . "][name]";
 
                     $ifnumberTagLabelAttrFor      = $machineID . "_ifnumber";
@@ -146,6 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
 
                         <?php if ($formSubmitted): ?>
+
                         <div style="display: table-cell; padding: 5px; vertical-align: middle; width: 20%;">
                             <?php
                                 if (!isset($servicesData[$machineType][$machineID]['name'])
@@ -161,6 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 }
                             ?>
                         </div>
+
                         <?php endif; ?>
 
                     </div>
