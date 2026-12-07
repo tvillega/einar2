@@ -114,6 +114,13 @@ init_backup() {
     esac
 }
 
+init_manifest() {
+    MANIFEST="${PKG_SHARE_DIR}/files.list"
+    HOOK_AWK="${PKG_LIB_DIR}/lina-manifest.awk"
+    NOTES_FILE="${PKG_SHARE_DIR}/notes"
+    awk -v manifest_path="$MANIFEST" -v notes_path="$NOTES_FILE" -f "$HOOK_AWK"
+}
+
 [ -z "${1-}" ] && exit 0
 
 while [ "${1-}" != "--" ] && [ -n "${1-}" ]; do
@@ -136,6 +143,11 @@ while [ "${1-}" != "--" ] && [ -n "${1-}" ]; do
         backup)
             shift
             init_backup "$@"
+            exit 0
+            ;;
+        manifest)
+            shift
+            init_manifest "$@"
             exit 0
             ;;
         *)
