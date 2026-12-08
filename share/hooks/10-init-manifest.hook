@@ -5,4 +5,4 @@ Subcommand = update
 [Action]
 Description = Checking manifest changes...
 When = PostTransaction
-Exec = einar2 init manifest
+Exec = einar2 init manifest check

@@ -94,7 +94,7 @@ elif [ "$cmd" = "init" ] ; then
 
 elif [ "$cmd" = "selfupdate" ] ; then
   shift
-  cmd_init update
+  cmd_init update all
 
 elif [ "$cmd" = "cgroups" ] ; then
   shift
