@@ -10,7 +10,7 @@ if [ -z "${PKG_ROOT_DIR:-}" ]; then
 fi
 
 normalize_labname() {
-    printf '%s' "$1" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print }'
+    printf '%s' "$1" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print tolower($0) }'
 }
 
 netns_list_kernel() {

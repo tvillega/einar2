@@ -11,6 +11,20 @@ fi
 
 CGROUP_ROOT="/sys/fs/cgroup"
 
+normalize_labname() {
+    printf '%s' "$1" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print tolower($0) }'
+}
+
+cgroups_resolve_target() {
+    lab="${1:-}"
+    cname="${2:-}"
+
+    [ -n "$lab" ] && [ -n "$cname" ] || return 1
+
+    norm_lab=$(normalize_labname "$lab")
+    printf 'e2-%s-%s\n' "$norm_lab" "$cname"
+}
+
 cgroups_container_id() {
     c="${1:-}"
     [ -n "$c" ] || return 1
@@ -37,11 +51,16 @@ cgroups_find_path() {
 }
 
 cgroups_route() {
-    c="${1:-}"
-    if [ -z "$c" ]; then
-        echo "usage: cgroups route <container-name>" >&2
+    lab="${1:-}"
+    cname="${2:-}"
+    extra="${3:-}"
+
+    if [ -z "$lab" ] || [ -z "$cname" ] || [ -n "$extra" ]; then
+        echo "usage: cgroups route <lab-name> <container-name>" >&2
         return 1
     fi
+
+    c=$(cgroups_resolve_target "$lab" "$cname")
 
     cid=$(cgroups_container_id "$c")
     if [ -z "$cid" ]; then
@@ -123,12 +142,13 @@ cgroups_stat_io() {
 }
 
 cgroups_stat() {
-    c="${1:-}"
-    ctrl="${2:-}"
-    extra="${3:-}"
+    lab="${1:-}"
+    cname="${2:-}"
+    ctrl="${3:-}"
+    extra="${4:-}"
 
-    if [ -z "$c" ] || [ -z "$ctrl" ] || [ -n "$extra" ]; then
-        echo "usage: cgroups stat <container-name> cpu|io|proc|mem" >&2
+    if [ -z "$lab" ] || [ -z "$cname" ] || [ -z "$ctrl" ] || [ -n "$extra" ]; then
+        echo "usage: cgroups stat <lab-name> <container-name> cpu|io|proc|mem" >&2
         return 1
     fi
 
@@ -141,7 +161,7 @@ cgroups_stat() {
             ;;
     esac
 
-    cg_path=$(cgroups_route "$c")
+    cg_path=$(cgroups_route "$lab" "$cname")
 
     case "$ctrl" in
         proc) cgroups_stat_proc "$cg_path" ;;
