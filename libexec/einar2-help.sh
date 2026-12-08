@@ -32,8 +32,8 @@ usage: einar2 cgroups <command>
 
 Inspect cgroup v2 paths and resource usage for containers.
 
-  <command> := route <container-name>
-             | stat  <container-name> <controller>
+  <command> := route <lab-name> <container-name>
+             | stat  <lab-name> <container-name> <controller>
 
   <controller> := cpu
                 | io
@@ -42,16 +42,16 @@ Inspect cgroup v2 paths and resource usage for containers.
 
 Subcommands:
 
-  route : print the cgroup v2 directory path for <container-name>
+  route : print the cgroup v2 directory path for <container-name> in <lab-name>
   stat  : display formatted resource metrics for <controller>
 
 Examples:
 
-  einar2 cgroups route e2-lab1-router
-  einar2 cgroups stat e2-lab1-router cpu
-  einar2 cgroups stat e2-lab1-router mem
-  einar2 cgroups stat e2-lab1-router io
-  einar2 cgroups stat e2-lab1-router proc
+  einar2 cgroups route lab1 router
+  einar2 cgroups stat lab1 router cpu
+  einar2 cgroups stat lab1 router mem
+  einar2 cgroups stat lab1 router io
+  einar2 cgroups stat lab1 router proc
 EOF
 }
 

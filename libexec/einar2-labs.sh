@@ -10,7 +10,7 @@ if [ -z "${PKG_ROOT_DIR:-}" ]; then
 fi
 
 normalize_labname() {
-    printf '%s' "$1" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print }'
+    printf '%s' "$1" | awk '{ gsub(/[^a-zA-Z0-9-]/, "_"); print tolower($0) }'
 }
 
 jsonl_to_array() {
@@ -150,8 +150,7 @@ labs_start() {
         return 1
     fi
 
-    lab_normalized=$(normalize_labname "$raw_lab")
-    docker compose -f "${LABS_ROOT}/${lab_normalized}/docker-compose.yml" --progress plain up -d
+    docker compose -f "${LABS_ROOT}/${raw_lab}/docker-compose.yml" --progress plain up -d
 }
 
 labs_stop() {
@@ -161,8 +160,7 @@ labs_stop() {
         return 1
     fi
 
-    lab_normalized=$(normalize_labname "$raw_lab")
-    docker compose -f "${LABS_ROOT}/${lab_normalized}/docker-compose.yml" --progress plain down
+    docker compose -f "${LABS_ROOT}/${raw_lab}/docker-compose.yml" --progress plain down
 }
 
 [ -z "${1-}" ] && exit 0
