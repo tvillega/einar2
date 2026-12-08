@@ -59,23 +59,47 @@ print_help_init() {
 cat << 'EOF'
 usage: einar2 init <command>
 
-Fetch and install einar2 components and manage service lifecycle.
+Fetch and install einar2 components, manage backups, and audit or enforce manifests.
 
-  <command> := selfupdate
-             | utils
-             | image
+  <command> := backup   <backup-action>
+             | manifest <manifest-action>
+             | update   [<update-source>] <update-target>
+
+  <backup-action>   := save
+                     | load
+
+  <manifest-action> := check
+                     | enforce
+                     | reverse
+
+  <update-source>   := -L
+                     | -U
+
+  <update-target>   := utils
+                     | image
+                     | all
 
 Subcommands:
 
-  selfupdate : updates the utilities, the image and reloads the webui
-  utils      : only downloads the utilities and installs them
-  image      : only downloads the images and installs them
+  backup   : save or restore configuration files under ${CONF_ROOT}
+  manifest : manage tracked and orphan files from manifest
+  update   : update einar2 utilities, docker image, or both
+
+Update Options:
+
+  -L : install from tarballs already present under ${LOCAL}
+  -U : fetch tarballs from upstream GitHub Releases before installing
 
 Examples:
 
-  einar2 init utils
-  einar2 init image
-  einar2 init selfupdate
+  einar2 init update utils
+  einar2 init update -L image
+  einar2 init update -U all
+  einar2 init backup save
+  einar2 init backup load
+  einar2 init manifest check
+  einar2 init manifest enforce
+  einar2 init manifest reverse
 EOF
 }
 
