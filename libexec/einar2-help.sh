@@ -63,7 +63,7 @@ Fetch and install einar2 components, manage backups, and audit or enforce manife
 
   <command> := backup   <backup-action>
              | manifest <manifest-action>
-             | update   <update-target>
+             | update   [<update-source>] <update-target>
 
   <backup-action>   := save
                      | load
@@ -71,6 +71,9 @@ Fetch and install einar2 components, manage backups, and audit or enforce manife
   <manifest-action> := check
                      | enforce
                      | reverse
+
+  <update-source>   := -L
+                     | -U
 
   <update-target>   := utils
                      | image
@@ -82,11 +85,16 @@ Subcommands:
   manifest : manage tracked and orphan files from manifest
   update   : update einar2 utilities, docker image, or both
 
+Update Options:
+
+  -L : install from tarballs already present under ${LOCAL}
+  -U : fetch tarballs from upstream GitHub Releases before installing
+
 Examples:
 
   einar2 init update utils
-  einar2 init update image
-  einar2 init update all
+  einar2 init update -L image
+  einar2 init update -U all
   einar2 init backup save
   einar2 init backup load
   einar2 init manifest check
