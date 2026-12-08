@@ -10,6 +10,7 @@ if [ -z "${PKG_ROOT_DIR:-}" ]; then
 fi
 
 _conf_root="${CONF_ROOT:-/root/Desktop/config}"
+_skip_fetch=0
 
 init_unload_webui() {
     echo "  -> Unloading webui..."
@@ -51,26 +52,36 @@ init_daemon() {
     init_daemon_einard
 }
 
-init_update_utils() {
-    echo "==> Updating einar2-utils..."
+init_update_utils_fetch() {
     echo "  -> Fetching tarball from upstream..."
-    if ! curl -L "${UPSTREAM_UTILS_URL}" --output "${LOCAL}/${UTILS_TARBALL}"; then
-        echo "==> ERROR: Failed to fetch. Did you setup the server?" >&2
+    if ! curl -fsSL "${UPSTREAM_UTILS_URL}" --output "${LOCAL}/${UTILS_TARBALL}"; then
+        echo "==> ERROR: Failed to fetch ${UTILS_TARBALL}. Is the server reachable?" >&2
         exit 1
     fi
+}
+
+init_update_utils() {
+    echo "==> Updating einar2-utils..."
+    mkdir -p "${LOCAL}"
+    [ "$_skip_fetch" -eq 1 ] || init_update_utils_fetch
     echo "  -> Installing utilities on system..."
     tar -xzf "${LOCAL}/${UTILS_TARBALL}" -C /
     init_daemon_reload
     init_daemon_einard
 }
 
-init_update_image() {
-    echo "==> Updating einar2 image..."
+init_update_image_fetch() {
     echo "  -> Fetching tarball from upstream..."
-    if ! curl -L "${UPSTREAM_IMAGE_URL}" --output "${LOCAL}/${IMAGE_TARBALL}"; then
-        echo "==> ERROR: Failed to fetch. Did you setup the server?" >&2
+    if ! curl -fsSL "${UPSTREAM_IMAGE_URL}" --output "${LOCAL}/${IMAGE_TARBALL}"; then
+        echo "==> ERROR: Failed to fetch ${IMAGE_TARBALL}. Is the server reachable?" >&2
         exit 1
     fi
+}
+
+init_update_image() {
+    echo "==> Updating einar2 image..."
+    mkdir -p "${LOCAL}"
+    [ "$_skip_fetch" -eq 1 ] || init_update_image_fetch
     init_unload_webui
     echo "  -> Installing image on system..."
     docker load < "${LOCAL}/${IMAGE_TARBALL}"
@@ -83,6 +94,21 @@ init_update_all() {
 }
 
 init_update() {
+    _skip_fetch=0
+
+    case "${1:-}" in
+        -L)
+            _skip_fetch=1
+            shift
+            ;;
+        -U)
+            UPSTREAM="https://github.com/tvillega/einar2/releases/latest/download"
+            UPSTREAM_UTILS_URL="${UPSTREAM}/${UTILS_TARBALL}"
+            UPSTREAM_IMAGE_URL="${UPSTREAM}/${IMAGE_TARBALL}"
+            shift
+            ;;
+    esac
+
     case "${1:-}" in
         utils)
             init_update_utils
@@ -94,7 +120,7 @@ init_update() {
             init_update_all
             ;;
         *)
-            printf '%s\n' "usage: update utils|image|all" >&2
+            printf '%s\n' "usage: update [-L|-U] utils|image|all" >&2
             return 1
             ;;
     esac
