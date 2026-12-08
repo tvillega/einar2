@@ -60,16 +60,17 @@ cgroups_route() {
         return 1
     fi
 
-    c=$(cgroups_resolve_target "$lab" "$cname")
+    if ! c=$(cgroups_resolve_target "$lab" "$cname"); then
+        echo "err: invalid lab or container target" >&2
+        return 1
+    fi
 
-    cid=$(cgroups_container_id "$c")
-    if [ -z "$cid" ]; then
+    if ! cid=$(cgroups_container_id "$c") || [ -z "$cid" ]; then
         echo "err: could not resolve docker ID for $c" >&2
         return 1
     fi
 
-    cg_path=$(cgroups_find_path "$cid" || true)
-    if [ -z "$cg_path" ]; then
+    if ! cg_path=$(cgroups_find_path "$cid"); then
         echo "err: cgroup path not found under $CGROUP_ROOT for container $c" >&2
         return 1
     fi
@@ -100,8 +101,15 @@ cgroups_stat_mem() {
         return 1
     fi
 
-    cur_bytes=$(cat "$cur_file")
-    max_raw=$(cat "$max_file")
+    if ! cur_bytes=$(cat "$cur_file"); then
+        echo "err: failed to read $cur_file" >&2
+        return 1
+    fi
+
+    if ! max_raw=$(cat "$max_file"); then
+        echo "err: failed to read $max_file" >&2
+        return 1
+    fi
 
     awk -v cur="$cur_bytes" \
         -v max_raw="$max_raw" \
@@ -120,10 +128,20 @@ cgroups_stat_cpu() {
     fi
 
     max_raw="max 100000"
-    [ -f "$max_file" ] && max_raw=$(cat "$max_file")
+    if [ -f "$max_file" ]; then
+        if ! max_raw=$(cat "$max_file"); then
+            echo "err: failed to read $max_file" >&2
+            return 1
+        fi
+    fi
 
     weight_raw="100"
-    [ -f "$weight_file" ] && weight_raw=$(cat "$weight_file")
+    if [ -f "$weight_file" ]; then
+        if ! weight_raw=$(cat "$weight_file"); then
+            echo "err: failed to read $weight_file" >&2
+            return 1
+        fi
+    fi
 
     awk -v max_raw="$max_raw" -v weight="$weight_raw" \
         -f "$PKG_LIB_DIR/lina-cgroups-cpu.awk" "$stat_file"
