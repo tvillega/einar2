@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           if (!is_array($machinesById)) continue;
           foreach ($machinesById as $machineId => &$interfaceConfig) {
               if (is_array($interfaceConfig) && isset($interfaceConfig['name']) && is_string($interfaceConfig['name'])) {
-                  $interfaceConfig['name'] = preg_replace('/[^a-zA-Z0-9-]/', '_', $interfaceConfig['name']);
+                  $interfaceConfig['name'] = preg_replace('/[^a-zA-Z0-9_]/', '-', $interfaceConfig['name']);
               }
           }
       }
