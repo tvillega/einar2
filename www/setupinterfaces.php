@@ -26,7 +26,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   /* Retrieve interfaces data */
 
   if (isset($_POST)) {
-    $services = $_POST;
+      $services = $_POST;
+      foreach ($services as $machineTypeKey => &$machinesById) {
+          if (!is_array($machinesById)) continue;
+          foreach ($machinesById as $machineId => &$interfaceConfig) {
+              if (is_array($interfaceConfig) && isset($interfaceConfig['name']) && is_string($interfaceConfig['name'])) {
+                  $interfaceConfig['name'] = preg_replace('/[^a-zA-Z0-9-]/', '_', $interfaceConfig['name']);
+              }
+          }
+      }
   }
 
   file_put_contents($labPath . '/services.json', json_encode($services, JSON_PRETTY_PRINT));
@@ -110,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php
                     $machineID                     = $machineName . $i;
 
-                    $nameTagLabelAttrFor          = $machineName . "_name";
+                    $nameTagLabelAttrFor          = $machineID . "_name";
                     $nameTagInputAttrValue        = ($formSubmitted && isset($servicesData[$machineType][$machineID]['name']))
                                                         ? htmlspecialchars($servicesData[$machineType][$machineID]['name'])
                                                         : '';
