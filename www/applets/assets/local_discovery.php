@@ -134,7 +134,7 @@ function validateApplets(array $items, array $discoveryErrors = []): array
             $author = 'einar2';
         }
 
-        $indexFile = $indexFile !== '' ? $indexFile : 'index.html';
+        $indexFile = $indexFile !== '' ? $indexFile : 'index.php';
         $slug = $dir . '/' . $indexFile;
 
         $initials = strtoupper($initials);
