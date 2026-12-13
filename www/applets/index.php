@@ -12,17 +12,11 @@ foreach ($validApplets as $image) {
     if ($typeVal !== '') {
         $allTypes[$typeVal] = true;
     }
-
-    foreach ($image['tags'] as $tag) {
-        $allTags[(string) $tag] = true;
-    }
 }
 
 $uniqueTypes = array_map('strval', array_keys($allTypes));
 sort($uniqueTypes, SORT_NATURAL | SORT_FLAG_CASE);
 
-$uniqueTags = array_map('strval', array_keys($allTags));
-sort($uniqueTags, SORT_NATURAL | SORT_FLAG_CASE);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -55,15 +49,6 @@ sort($uniqueTags, SORT_NATURAL | SORT_FLAG_CASE);
         <?php foreach ($uniqueTypes as $typeOption): ?>
           <option value="<?= htmlspecialchars(strtolower($typeOption), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
             <?= htmlspecialchars($typeOption, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
-          </option>
-        <?php endforeach; ?>
-      </select>
-      <select id="tagFilter" class="filter-select" aria-label="Filter by tag or version">
-        <option value="all">All Tags</option>
-        <?php foreach ($uniqueTags as $tag): ?>
-          <?php $tagStr = (string) $tag; ?>
-          <option value="<?= htmlspecialchars(strtolower($tagStr), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
-            <?= htmlspecialchars($tagStr, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
           </option>
         <?php endforeach; ?>
       </select>
