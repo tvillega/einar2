@@ -212,6 +212,43 @@
     word-break: break-all;
 }
 
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.25rem;
+}
+
+.filter-input {
+    flex: 1 1 280px;
+    padding: 0.5rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.88rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: var(--docker-blue);
+}
+
+.filter-input::placeholder {
+    color: var(--muted);
+}
+
+.is-hidden-row {
+    display: none;
+}
+
+.filter-empty-msg {
+    display: none;
+    margin-top: 0.5rem;
+}
+
 @keyframes spin {
     to { transform: rotate(360deg); }
 }

@@ -111,11 +111,23 @@ $reloadTimeout = (int)($settingsData['eworker']['timeout'] ?? 5000);
             <div class="path-pill">applets/FancyUI/managelabs.php</div>
         </header>
 
+        <div class="filter-bar">
+            <input
+                type="search"
+                id="lab-search-input"
+                class="filter-input"
+                placeholder="Filter available labs or deployed containers (name, switch, machine, image, network, state)..."
+                aria-label="Filter available labs and deployed containers"
+                autocomplete="off"
+            >
+            <button type="button" id="lab-search-clear" class="action-btn" style="display: none;">Clear</button>
+        </div>
+
         <main class="sections-stack">
             <section class="section-group">
                 <div class="section-header">
                     <h2>Available Laboratories</h2>
-                    <span class="section-count"><?= count($availableLabs) ?></span>
+                    <span class="section-count" id="available-labs-count" data-total="<?= count($availableLabs) ?>"><?= count($availableLabs) ?></span>
                 </div>
 
                 <?php if (!empty($availableLabs)): ?>
@@ -215,7 +227,7 @@ $reloadTimeout = (int)($settingsData['eworker']['timeout'] ?? 5000);
             <section class="section-group">
                 <div class="section-header">
                     <h2>Deployed Laboratories</h2>
-                    <span class="section-count"><?= count($groupedContainers) ?></span>
+                    <span class="section-count" id="deployed-labs-count" data-total="<?= count($groupedContainers) ?>"><?= count($groupedContainers) ?></span>
                 </div>
 
                 <?php if (!empty($groupedContainers)): ?>
@@ -320,6 +332,10 @@ $reloadTimeout = (int)($settingsData['eworker']['timeout'] ?? 5000);
                 <?php else: ?>
                     <div class="empty-msg">No deployed laboratories found.</div>
                 <?php endif; ?>
+
+                <div id="filter-no-matches" class="empty-msg filter-empty-msg">
+                    No laboratories or containers match the current filter.
+                </div>
             </section>
         </main>
 
