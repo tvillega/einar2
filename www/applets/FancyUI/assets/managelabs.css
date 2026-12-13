@@ -1,3 +1,5 @@
+@import url("./base.css");
+
 .labs-table-wrap {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -71,43 +73,10 @@
     display: inline-flex;
 }
 
-.action-btn {
-    font-family: inherit;
+.row-actions .action-btn {
     font-size: 0.76rem;
-    font-weight: 600;
     padding: 0.32rem 0.65rem;
     border-radius: 5px;
-    border: 1px solid var(--border);
-    background: var(--card-bg);
-    color: var(--text);
-    cursor: pointer;
-    text-decoration: none;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-}
-
-.action-btn:hover:not(:disabled) {
-    border-color: var(--docker-blue);
-    color: var(--docker-blue-dark);
-    background: var(--chip-bg);
-}
-
-.action-btn.primary {
-    background: var(--docker-blue);
-    border-color: var(--docker-blue);
-    color: #ffffff;
-}
-
-.action-btn.primary:hover:not(:disabled) {
-    background: var(--docker-blue-dark);
-    border-color: var(--docker-blue-dark);
-    color: #ffffff;
-}
-
-.action-btn:disabled {
-    opacity: 0.5;
-    background: #f1f5f9;
-    color: var(--muted);
-    cursor: not-allowed;
 }
 
 .lab-details {
@@ -181,33 +150,6 @@
     border-radius: 999px;
     background: #fce7f0;
     color: var(--docker-blue-dark);
-}
-
-.empty-msg {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-    color: var(--muted);
-    font-size: 0.88rem;
-}
-
-.footer-nav {
-    margin-top: 1.75rem;
-    display: flex;
-    gap: 1rem;
-    font-size: 0.88rem;
-}
-
-.footer-nav a {
-    color: var(--docker-blue-dark);
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.footer-nav a:hover {
-    color: var(--docker-blue);
-    text-decoration: underline;
 }
 
 .overlay-backdrop {

@@ -1,65 +1,6 @@
-:root {
-    --bg: #fdf6f9;
-    --card-bg: #ffffff;
-    --border: #ebd6e0;
-    --text: #1c242b;
-    --muted: #5c6b7a;
-    --docker-blue: #d9487d;
-    --docker-blue-dark: #a62c5b;
-    --chip-bg: #faedf3;
-    --warn-bg: #fff9eb;
-    --warn-border: #f0c36d;
-    --warn-text: #7a5200;
-}
+@import url("./base.css");
 
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding: 2rem 1.25rem 3rem;
-}
-
-.container {
-    max-width: 1180px;
-    margin: 0 auto;
-}
-
-.topbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-}
-
-.topbar h1 {
-    margin: 0;
-    font-size: 1.55rem;
-    font-weight: 700;
-}
-
-.topbar p {
-    margin: 0.25rem 0 0;
-    font-size: 0.9rem;
-    color: var(--muted);
-}
-
-.path-pill {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.82rem;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    padding: 0.45rem 0.75rem;
-    border-radius: 6px;
-    color: var(--muted);
-}
-
+/* applets/FancyUI/index.php & item.php customizations */
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -77,6 +18,12 @@ body {
     color: var(--text);
 }
 
+.search-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: var(--docker-blue);
+}
+
 .filter-select {
     padding: 0.55rem 0.85rem;
     font-size: 0.9rem;
@@ -84,43 +31,6 @@ body {
     border-radius: 6px;
     background: var(--card-bg);
     color: var(--text);
-}
-
-.sections-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-}
-
-.section-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-}
-
-.section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 0.2rem;
-}
-
-.section-header h2 {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-}
-
-.section-count {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--muted);
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    padding: 0.12rem 0.5rem;
-    border-radius: 999px;
 }
 
 .grid {
@@ -149,7 +59,7 @@ body {
 }
 
 .card:hover {
-    background: #f9fbfd;
+    background: #fdf9fb;
 }
 
 .card.disabled-card {
@@ -261,24 +171,6 @@ body {
     align-items: center;
     justify-content: flex-end;
     gap: 0.35rem;
-}
-
-.tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.72rem;
-    background: var(--chip-bg);
-    border: 1px solid var(--border);
-    padding: 0.12rem 0.42rem;
-    border-radius: 4px;
-}
-
-.notice {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--docker-blue);
-    border-radius: 6px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1.5rem;
 }
 
 .invalid-box {
