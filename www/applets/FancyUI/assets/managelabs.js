@@ -5,36 +5,18 @@ function getReloadTimeout() {
 }
 
 function callEinarDaemon(event, payload) {
-    if (event) {
-        event.preventDefault();
-    }
+    event.preventDefault();
 
-    const overlay = document.getElementById("loading-overlay");
-    if (overlay) {
-        overlay.style.display = "flex";
-    }
-
-    fetch("/startprogram.php", {
-        method: "POST",
+    fetch('/startprogram.php', {
+        method: 'POST',
         headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
+            'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: "payload=" + encodeURIComponent(payload)
+        body: 'payload=' + encodeURIComponent(payload)
     })
-    .then(function (response) {
-        return response.text();
-    })
-    .then(function () {
-        setTimeout(function () {
-            window.location.reload();
-        }, getReloadTimeout());
-    })
-    .catch(function (err) {
-        console.error("Daemon call failed:", err);
-        if (overlay) {
-            overlay.style.display = "none";
-        }
-    });
+    .then(response => response.text())
+    .then(data => {})
+    .catch(error => { console.error('Error:', error); });
 }
 
 function callFancyEinarDaemon(event, payload) {
