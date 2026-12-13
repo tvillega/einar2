@@ -39,7 +39,7 @@ sort($uniqueTags, SORT_NATURAL | SORT_FLAG_CASE);
         <h1>Einar2 Applets</h1>
         <p>Navigate the catalog of available applets.</p>
       </div>
-      <div class="path-pill">v1.0.0-beta.1</div>
+      <div class="path-pill">applets/index.php</div>
     </header>
 
     <div class="toolbar">

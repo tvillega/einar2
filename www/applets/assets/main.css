@@ -1,12 +1,12 @@
 :root {
-    --bg: #f4f6f9;
+    --bg: #fdf6f9;
     --card-bg: #ffffff;
-    --border: #d8e0e8;
+    --border: #ebd6e0;
     --text: #1c242b;
     --muted: #5c6b7a;
-    --docker-blue: #099cec;
-    --docker-blue-dark: #0779b8;
-    --chip-bg: #eef3f8;
+    --docker-blue: #d9487d;
+    --docker-blue-dark: #a62c5b;
+    --chip-bg: #faedf3;
     --warn-bg: #fff9eb;
     --warn-border: #f0c36d;
     --warn-text: #7a5200;
@@ -107,7 +107,7 @@ body {
 .card:hover {
     transform: translateY(-2px);
     border-color: var(--docker-blue);
-    box-shadow: 0 8px 20px rgba(9, 156, 236, 0.08);
+    box-shadow: 0 8px 20px rgba(217, 72, 125, 0.1);
 }
 
 .card-head {
@@ -160,7 +160,7 @@ body {
     letter-spacing: 0.04em;
     padding: 0.18rem 0.5rem;
     border-radius: 999px;
-    background: #e6f4fc;
+    background: #fce7f0;
     color: var(--docker-blue-dark);
 }
 
@@ -209,7 +209,7 @@ body {
 }
 
 .card-foot {
-    border-top: 1px solid #edf2f7;
+    border-top: 1px solid #f7e9ef;
     padding-top: 0.75rem;
     display: flex;
     justify-content: space-between;
