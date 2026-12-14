@@ -77,6 +77,17 @@ $settingsData  = json_decode($settingsRaw, true);
             </div>
         </div>
         <hr>
+        <div style="width: 100%; display: table;">
+            <div style="display: table-row">
+                <div style="width: 160px; display: table-cell;">
+                    <p><a href="/applets/index.php">Applets (new)</a></p>
+                </div>
+                <div style="display: table-cell;">
+                    <p>Additional goodies written under the Einar2 Applet Framework</p>
+                </div>
+            </div>
+        </div>
+        <hr>
         <br>
 
         <center><p><b>Programs</b></p></center>
@@ -140,6 +151,17 @@ $settingsData  = json_decode($settingsRaw, true);
             <div style="display: table-row">
                 <div style="width: 160px; display: table-cell;">
                     <p><a href="/archetypes/">Archetypes</a></p>
+                </div>
+                <div style="display: table-cell;">
+                    <p>Docker compose blocks written as key-value directives.</p>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div style="width: 100%; display: table;">
+            <div style="display: table-row">
+                <div style="width: 160px; display: table-cell;">
+                    <p><a href="/archetypes/">Machines</a></p>
                 </div>
                 <div style="display: table-cell;">
                     <p>Docker compose files and blocks written in simplified Tera template engine.</p>

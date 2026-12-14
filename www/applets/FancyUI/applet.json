@@ -1,0 +1,10 @@
+{
+  "name": "FancyUI",
+  "summary": "Polished interface for Einar2 managment.",
+  "type": "official",
+  "author": "einar2",
+  "initials": "FA",
+  "index": "index.php",
+  "icon": "icon.svg",
+  "version": "0.1.0"
+}

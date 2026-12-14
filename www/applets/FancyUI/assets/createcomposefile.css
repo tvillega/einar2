@@ -1,0 +1,51 @@
+@import url("./base.css");
+
+.compose-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+}
+
+.output-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.output-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.output-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1rem;
+    background: var(--chip-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.output-filename {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--docker-blue-dark);
+}
+
+.compose-pre {
+    margin: 0;
+    padding: 1rem 1.15rem;
+    background: #fdf9fb;
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}

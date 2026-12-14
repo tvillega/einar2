@@ -1,0 +1,120 @@
+@import url("./base.css");
+
+.machine-group-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.machine-type-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.machine-type-heading {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--docker-blue-dark);
+    padding-left: 0.15rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 0.9rem;
+}
+
+.service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.95rem 1.1rem;
+    margin: 0;
+}
+
+.service-header {
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.service-title {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.service-id-muted {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.iface-slot {
+    padding: 0.55rem 0;
+}
+
+.iface-slot + .iface-slot {
+    border-top: 1px dashed var(--border);
+    padding-top: 0.7rem;
+}
+
+.eth-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--docker-blue-dark);
+    margin-bottom: 0.45rem;
+}
+
+.svc-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.svc-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.svc-label {
+    width: 112px;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.svc-input,
+.svc-select {
+    flex: 1 1 140px;
+    min-width: 0;
+    padding: 0.38rem 0.65rem;
+    font-size: 0.84rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+.svc-input {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.svc-input:focus,
+.svc-select:focus {
+    outline: none;
+    border-color: var(--docker-blue);
+}
+
+.gw-section {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border);
+}

@@ -1,0 +1,92 @@
+@import url("./base.css");
+
+.machine-group-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.machine-type-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.machine-type-heading {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--docker-blue-dark);
+    padding-left: 0.15rem;
+}
+
+.interfaces-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 0.85rem;
+}
+
+.iface-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.95rem 1.1rem;
+    margin: 0;
+}
+
+.iface-header {
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.iface-title {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.iface-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.iface-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.iface-label {
+    width: 84px;
+    flex-shrink: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.iface-input,
+.iface-select {
+    flex: 1 1 140px;
+    min-width: 0;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.84rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+.iface-input {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.iface-input:focus,
+.iface-select:focus {
+    outline: none;
+    border-color: var(--docker-blue);
+}
