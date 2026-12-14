@@ -179,7 +179,7 @@ function validateApplets(array $items, array $discoveryErrors = []): array
 
 $appletDirs = [
     $_SERVER['DOCUMENT_ROOT'] . '/applets' => '/applets',
-    $_SERVER['DOCUMENT_ROOT'] . '/configs/applets' => '/configs/applets',
+    $_SERVER['DOCUMENT_ROOT'] . '/config/applets' => '/config/applets',
 ];
 
 $appletsIgnoredDirs = [
