@@ -6,4 +6,4 @@ if [ "$CURRENT_GW" != "$DEFAULT_GATEWAY" ]; then
     ip route replace default via "$DEFAULT_GATEWAY"
 fi
 
-exec lighttpd -D -f /config/lighttpd.d/server.conf
+exec lighttpd -D -f /einar2/server/lighttpd.conf
