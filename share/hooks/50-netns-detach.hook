@@ -5,4 +5,4 @@ Subcommand = stop
 [Action]
 Description = Detaching network namespaces...
 When = PreTransaction
-Exec = einar2 netns detach lab $1
+Exec = einar2 netns --quiet detach lab $1

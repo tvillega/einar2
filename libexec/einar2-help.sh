@@ -142,9 +142,13 @@ EOF
 
 print_help_netns() {
 cat << 'EOF'
-usage: einar2 netns <command>
+usage: einar2 netns [--quiet] <command>
 
 Inspect and execute commands inside e2-* container network namespaces.
+
+Options:
+
+  --quiet   : supresses all output
 
   <command> := attach [<target>]
              | detach [<target>]
@@ -166,7 +170,7 @@ Subcommands:
 
 Examples:
 
-  einar2 netns attach all
+  einar2 netns --quiet attach all
   einar2 netns attach container e2-ospf_lab_01-router-R1
   einar2 netns attach lab e2-ospf_lab_01
 
