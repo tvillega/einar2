@@ -150,7 +150,15 @@ labs_start() {
         return 1
     fi
 
+    norm_lab=$(normalize_labname "$raw_lab")
+
     docker compose -f "${LABS_ROOT}/${raw_lab}/docker-compose.yml" --progress plain up -d
+
+    awk -f "${PKG_LIB_DIR}/lina-labs-wait.awk" \
+        -v lab="$norm_lab" \
+        -v mode="start" \
+        -v ready_cmd="sh -v" \
+        -v timeout="20"
 }
 
 labs_stop() {
@@ -160,7 +168,14 @@ labs_stop() {
         return 1
     fi
 
+    norm_lab=$(normalize_labname "$raw_lab")
+
     docker compose -f "${LABS_ROOT}/${raw_lab}/docker-compose.yml" --progress plain down
+
+    awk -f "${PKG_LIB_DIR}/lina-labs-wait.awk" \
+        -v lab="$norm_lab" \
+        -v mode="stop" \
+        -v timeout="20"
 }
 
 [ -z "${1-}" ] && exit 0

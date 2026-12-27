@@ -1,0 +1,5 @@
+[Docker]
+image = yeasy/simple-web:latest
+
+[Ports]
+PortArray = "7777:80"
