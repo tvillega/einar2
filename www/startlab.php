@@ -159,7 +159,7 @@ if ($response !== null && trim($response) !== '') {
                                         Start
                                     </button>
 
-                                    <button onclick="callStreamingEinarDaemon(event, '<?php echo htmlspecialchars($stopCommand, ENT_QUOTES); ?>')" style="padding: 4px 10px; cursor: pointer; margin-right: 5px;">
+                                    <button onclick="callFancyEinarDaemon(event, '<?php echo htmlspecialchars($stopCommand, ENT_QUOTES); ?>')" style="padding: 4px 10px; cursor: pointer; margin-right: 5px;">
                                         Stop
                                     </button>
 
